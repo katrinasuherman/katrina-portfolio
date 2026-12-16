@@ -77,30 +77,37 @@ a{color:var(--link)}
 /* HUD */
 .hud{position:fixed;z-index:8;top:calc(.9rem + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));
   display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;pointer-events:none}
-.card{position:relative;pointer-events:auto;min-width:0;padding:1.15rem 1.3rem 1rem;rotate:-.8deg;color:#3a4535;
+.card{position:relative;pointer-events:auto;min-width:0;padding:1.5rem 1.7rem 1.3rem;rotate:-.8deg;color:#3a4535;transition:padding .3s;
   background:var(--grain),radial-gradient(18rem 9rem at 0 0,#f7dbe377,transparent 70%),radial-gradient(16rem 9rem at 100% 100%,#e2ecd677,transparent 70%),#fbf5e8;
   border-radius:.35rem .6rem .45rem .7rem;box-shadow:0 1px 0 #fff inset,0 0 0 1px #e6d9c2,0 14px 28px -14px #3a2a2088}
 .card::before{content:"";position:absolute;inset:.4rem;border:1.5px dashed #d9c6a6;border-radius:.3rem;pointer-events:none}
 .card::after{content:"";position:absolute;top:-.7rem;left:50%;width:6rem;height:1.4rem;translate:-50% 0;rotate:-3deg;background:var(--tape);mix-blend-mode:multiply;
   clip-path:polygon(0 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,0 100%,4% 75%,0 50%,4% 25%)}
-.card h1{font:italic 400 clamp(1.7rem,4.5vw,2.3rem)/1 var(--display)}
-.card .sub{font:400 1.12rem/1.2 var(--hand);color:#7b8371;margin-top:.3rem}
-.qhead{display:flex;align-items:center;gap:.5rem;margin-top:.7rem;font:400 1.1rem/1 var(--hand);color:#d98ba3}
+.fold{position:absolute;top:.75rem;right:.8rem;z-index:1;width:2.2rem;height:2.2rem;border-radius:50%;border:1.5px solid #e6d3b3;background:#fffaf0;cursor:pointer;display:grid;place-items:center;color:#a0476e;box-shadow:0 2px 0 #e6d3b3}
+.fold svg{width:1rem;height:1rem;transition:rotate .3s}
+.fold:hover{background:#ffe9f0}
+.card .mini-prog{display:none;font:italic 400 1.1rem/1 var(--body);color:#69715f;margin-top:.4rem}
+.card.folded{padding:1.05rem 1.3rem .95rem}
+.card.folded .sub,.card.folded .qhead,.card.folded .places,.card.folded .quest{display:none}
+.card.folded .mini-prog{display:block}
+.card.folded .fold svg{rotate:180deg}
+.card.folded h1{font-size:clamp(1.6rem,4.5vw,2.1rem)}
+.card h1{font:italic 400 clamp(2rem,5vw,2.9rem)/1 var(--display);padding-right:2.6rem}
+.card .sub{font:italic 400 1.2rem/1.3 var(--body);color:#69715f;margin-top:.35rem}
+.qhead{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font:400 1.35rem/1 var(--hand);color:#d98ba3}
 .qhead::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,#d9c6a6 0 .35rem,transparent .35rem .6rem)}
-.places{display:flex;flex-wrap:wrap;gap:.15rem 1rem;margin-top:.35rem}
-.places button{display:inline-flex;align-items:center;gap:.3rem;border:0;background:none;padding:.15rem 0;cursor:pointer;font:italic 400 1.08rem/1.3 var(--body);color:#3a4535;position:relative}
-.places button svg{width:1.35rem;height:1.35rem;flex:none;overflow:visible}
+.places{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:.5rem}
+.places button{display:inline-flex;align-items:center;gap:.35rem;border:0;background:none;padding:.15rem 0;cursor:pointer;font:italic 400 1.25rem/1.3 var(--body);color:#3a4535;position:relative}
+.places button svg{width:1.75rem;height:1.75rem;flex:none;overflow:visible}
 .places .bloom{opacity:0;scale:.3;transform-origin:12px 9px;transition:opacity .4s,scale .5s cubic-bezier(.3,1.6,.5,1)}
 .places .bud{transition:opacity .3s}
 .places button.done .bloom{opacity:1;scale:1}.places button.done .bud{opacity:0}
 .places button .lbl{position:relative}
-.places button.done .lbl{color:#7b8371}
-.places button.done .lbl::after{content:"";position:absolute;left:-.1rem;right:-.1rem;top:55%;height:.35rem;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3q2.5-3 5 0t5 0 5 0 5 0' fill='none' stroke='%23e08aa8' stroke-width='1.6'/%3E%3C/svg%3E") 0 0/1.2rem 100% repeat-x}
+.places button.done .lbl{color:#3a4535;background:linear-gradient(transparent 52%,#f9c6d6aa 52%,#f9c6d6aa 92%,transparent 92%);border-radius:.2rem}
 .places button:hover .lbl{color:#a0476e}
-.quest{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;font:400 1.05rem/1 var(--hand);color:#7b8371}
-.stars{display:inline-flex;gap:.15rem}
-.stars svg{width:1.05rem;height:1.05rem;transition:scale .4s cubic-bezier(.3,1.6,.5,1)}
+.quest{display:flex;align-items:center;gap:.6rem;margin-top:.7rem;font:italic 400 1.15rem/1 var(--body);color:#69715f}
+.stars{display:inline-flex;gap:.2rem}
+.stars svg{width:1.45rem;height:1.45rem;transition:scale .4s cubic-bezier(.3,1.6,.5,1)}
 .stars svg path{fill:#fff8;stroke:#c9b48e;stroke-width:1.4}
 .stars svg.on{scale:1.15}.stars svg.on path{fill:#ffd76a;stroke:#e0a93a;filter:drop-shadow(0 0 3px #ffe39a)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -224,7 +231,7 @@ a{color:var(--link)}
 .edge svg{width:1.2rem;height:1.2rem;flex:none}
 .edge.v{opacity:.6}
 @media (max-width:640px){
-  .tools{flex-direction:column;align-items:flex-end}.card{max-width:calc(100% - 7.2rem);padding:.85rem .9rem .75rem}.card .sub{font-size:.98rem}.places{gap:0 .7rem}.places button{font-size:.98rem}.qhead{font-size:1rem}
+  .tools{flex-direction:column;align-items:flex-end}.card{max-width:calc(100% - 7.2rem);padding:1rem 1rem .9rem}.card .sub{font-size:1.02rem}.places{gap:.1rem .8rem}.places button{font-size:1.08rem}.places button svg{width:1.45rem;height:1.45rem}.qhead{font-size:1.15rem}.stars svg{width:1.2rem;height:1.2rem}.card h1{padding-right:2.2rem}
   .row{grid-template-columns:1fr}.row .snap{max-width:13rem;margin:0 auto 1rem}
   .projects{grid-template-columns:1fr}.sign span{font-size:1.25rem;padding:.6rem .9rem .55rem}.sign small{font-size:.9rem}#player{width:4.4rem}}
 @media (prefers-reduced-motion:reduce){.sign,#player img,#player i,.you,.fly img,#enter,.zz,.page{animation:none}}
@@ -239,8 +246,10 @@ a{color:var(--link)}
 <canvas id="glitter" aria-hidden="true"></canvas>
 
 <div class="hud">
-  <div class="card">
+  <div class="card" id="qcard">
+    <button class="fold" id="fold" type="button" aria-expanded="true" aria-controls="qcard" aria-label="Fold the quest card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <h1>Katrina’s village</h1>
+    <p class="mini-prog" id="miniprog"></p>
     <p class="sub">a data scientist at UC San Diego ✿ come explore</p>
     <p class="qhead">today’s quests</p>
     <nav class="places" id="places" aria-label="Quest: places to visit"></nav>
@@ -552,7 +561,7 @@ a{color:var(--link)}
   function refreshQuest(){
     PLACES.forEach(function(pl,i){var on=st.v.indexOf(pl.id)>=0;pl.el.classList.toggle('seen',on);pl.el.querySelector('.bang').textContent=on?'✓':'!';pl.el.querySelector('.cta').textContent=on?'✓ visited, go again ›':(COARSE?'tap to visit ›':'click to visit ›');pl.nb.classList.toggle('done',on);pl.edge.classList.toggle('v',on);miniDots[i].classList.toggle('v',on);
       pl.nb.setAttribute('aria-label',pl.sub+(on?', visited':', not visited yet'));});
-    var sh='';for(var q=0;q<5;q++)sh+='<svg'+(q<st.s.length?' class="on"':'')+' viewBox="0 0 24 24"><path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.6 6.2 19.8l1.5-6.4L2.8 9.1l6.5-.6z" stroke-linejoin="round"/></svg>';document.getElementById('stars5').innerHTML=sh;document.getElementById('qsr').textContent=st.v.length+' of 4 houses visited, '+st.s.length+' of 5 stardrops found';
+    var sh='';for(var q=0;q<5;q++)sh+='<svg'+(q<st.s.length?' class="on"':'')+' viewBox="0 0 24 24"><path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.6 6.2 19.8l1.5-6.4L2.8 9.1l6.5-.6z" stroke-linejoin="round"/></svg>';document.getElementById('stars5').innerHTML=sh;document.getElementById('miniprog').textContent='✿ '+st.v.length+'/4 houses  ✦ '+st.s.length+'/5 stardrops';document.getElementById('qsr').textContent=st.v.length+' of 4 houses visited, '+st.s.length+' of 5 stardrops found';
   }
   function visit(pl){if(st.v.indexOf(pl.id)<0){st.v.push(pl.id);save();refreshQuest();chime([660,880,1320]);}}
   function checkStars(){
@@ -679,6 +688,11 @@ a{color:var(--link)}
   if(location.hash==='#quick'){title.hidden=true;page.removeAttribute('data-one');show();}
   else startBtn.focus();
   refreshQuest();
+  var qcard=document.getElementById('qcard'),foldBtn=document.getElementById('fold');
+  function setFold(f){qcard.classList.toggle('folded',f);foldBtn.setAttribute('aria-expanded',String(!f));foldBtn.setAttribute('aria-label',f?'Open the quest card':'Fold the quest card');try{localStorage.setItem('kv-fold',f?'1':'0')}catch(err){}}
+  var savedFold=null;try{savedFold=localStorage.getItem('kv-fold')}catch(err){}
+  setFold(savedFold===null?innerWidth<640:savedFold==='1');
+  foldBtn.addEventListener('click',function(){setFold(!qcard.classList.contains('folded'));});
 
   /* loop */
   var last=0,trail=0;
