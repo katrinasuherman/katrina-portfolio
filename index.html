@@ -7,44 +7,45 @@
 <meta name="description" content="Katrina Suherman, Data Science student at UC San Diego. Projects, resume and contact.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Figtree:wght@400;500;600&display=swap">
 <style>
-/* Layout: a sunlit glitter meadow fills the top with her name in a soft halo; below, airy cream sections with frosted arch cards. */
+/* Layout: a storybook page. Watercolor meadow hero, then the same painted world continues on soft paper: sprig dividers,
+   photos with bled watercolor edges, projects in a gentle zigzag. Day is the main look; the moon turns it to twilight. */
 :root{
-  --bg:#f7f5ec; --blush:#f8dfe6; --mint:#e3eedc; --ink:#3d4a3a; --soft:#68735f; --rose:#e6a1b4; --gold:#f5d98f;
-  --link:#9a4669; --glass:#ffffffa6; --glassline:#ffffffe6; --halo:#fffcf2e6; --veil:#0000; --shadow:#c99aa84d;
-  --toast:#3d4a3a; --toasttxt:#f7f5ec;
+  --paper:#fbf7ee; --wash1:#f7dbe3; --wash2:#e2ecd6; --wash3:#ebe3f3; --ink:#3a4535; --soft:#69715f; --rose:#d98ba3; --leaf:#93ad7f;
+  --link:#a0476e; --glass:#ffffffa6; --glassline:#ffffffe6; --halo:#fffcf2e6; --veil:#0000; --shadow:#c99aa84d; --blend:multiply;
+  --toast:#3a4535; --toasttxt:#fbf7ee;
   --display:"Cormorant Garamond","Cormorant",Garamond,Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --m1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03' numOctaves='4' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='40' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='4.5'/%3E%3C/filter%3E%3Cellipse cx='200.0' cy='150.0' rx='168' ry='118' fill='white' filter='url%28%23f%29'/%3E%3C/svg%3E"); --m2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03' numOctaves='4' seed='8'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='40' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='4.5'/%3E%3C/filter%3E%3Cellipse cx='200.0' cy='150.0' rx='170' ry='116' fill='white' filter='url%28%23f%29'/%3E%3C/svg%3E"); --m3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03' numOctaves='4' seed='14'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='40' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='4.5'/%3E%3C/filter%3E%3Cellipse cx='200.0' cy='150.0' rx='166' ry='120' fill='white' filter='url%28%23f%29'/%3E%3C/svg%3E"); --mp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 380' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03' numOctaves='4' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='34' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='4.5'/%3E%3C/filter%3E%3Cellipse cx='150.0' cy='190.0' rx='128' ry='168' fill='white' filter='url%28%23f%29'/%3E%3C/svg%3E"); --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e1619; --blush:#2a1b27; --mint:#142420; --ink:#f4f0e3; --soft:#c3cab9; --rose:#f2b3c5; --gold:#ffe49b;
-  --link:#f6bfd0; --glass:#1a2629b3; --glassline:#ffffff2e; --halo:#0a122000; --veil:#0a1528bf; --shadow:#0008;
-  --toast:#f4f0e3; --toasttxt:#0e1619; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0e1619; --blush:#2a1b27; --mint:#142420; --ink:#f4f0e3; --soft:#c3cab9; --rose:#f2b3c5; --gold:#ffe49b;
-  --link:#f6bfd0; --glass:#1a2629b3; --glassline:#ffffff2e; --halo:#0a122000; --veil:#0a1528bf; --shadow:#0008;
-  --toast:#f4f0e3; --toasttxt:#0e1619; color-scheme:dark}
+:root.night{
+  --paper:#1d2438; --wash1:#3b2b4a; --wash2:#1e3a3c; --wash3:#2d3260; --ink:#f3eee2; --soft:#c7cad8; --rose:#f2b3c5; --leaf:#8fb59a;
+  --link:#f7c2d4; --glass:#232b44b3; --glassline:#ffffff2e; --halo:#0a122000; --veil:#101a3abf; --shadow:#0007; --blend:normal;
+  --toast:#f3eee2; --toasttxt:#1d2438; color-scheme:dark}
 /* rose quartz secret */
-:root.rose{--bg:#fcf0f3; --blush:#f9d3df; --mint:#fbe4ec; --ink:#4c2a42; --soft:#7d5470; --link:#a43169; --veil:#ff9cbc30; --halo:#fff3f7e6}
-@media (prefers-color-scheme:dark){:root.rose:not([data-theme="light"]){--bg:#1a1020; --blush:#3a1d36; --mint:#2a1730; --ink:#fbe9f1; --soft:#ddb9cc; --link:#ffc4dc; --veil:#3a1236c4; --halo:#0000}}
-:root.rose[data-theme="dark"]{--bg:#1a1020; --blush:#3a1d36; --mint:#2a1730; --ink:#fbe9f1; --soft:#ddb9cc; --link:#ffc4dc; --veil:#3a1236c4; --halo:#0000}
+:root.rose{--paper:#fdf1f4; --wash1:#f9cfdd; --wash2:#fbe2ea; --wash3:#f2dcef; --ink:#4c2a42; --soft:#7d5470; --link:#a43169; --leaf:#d78fab; --veil:#ff9cbc30; --halo:#fff3f7e6}
+:root.rose.night{--paper:#24152c; --wash1:#4a2346; --wash2:#33193a; --wash3:#3b2455; --ink:#fbe9f1; --soft:#ddb9cc; --link:#ffc4dc; --veil:#3a1236c4; --halo:#0000}
 
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{color:var(--ink);font:400 1.02rem/1.7 var(--body);transition:background .6s,color .6s;
-  background:radial-gradient(48rem 34rem at 8% 62%,var(--blush),transparent 70%),radial-gradient(44rem 34rem at 96% 88%,var(--mint),transparent 70%),var(--bg)}
-a{color:var(--link);font-weight:500;text-underline-offset:.25em;text-decoration-thickness:1px}
+body{color:var(--ink);font:400 1.02rem/1.75 var(--body);transition:background-color .6s,color .6s;background-color:var(--paper);
+  background-image:var(--grain),
+    radial-gradient(40rem 30rem at 6% 32%,var(--wash1),transparent 70%),
+    radial-gradient(38rem 30rem at 98% 46%,var(--wash2),transparent 70%),
+    radial-gradient(36rem 28rem at 4% 70%,var(--wash3),transparent 70%),
+    radial-gradient(42rem 30rem at 96% 84%,var(--wash1),transparent 70%),
+    radial-gradient(40rem 26rem at 30% 100%,var(--wash2),transparent 70%)}
+a{color:var(--link);font-weight:500}
 a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:.5rem}
 .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.eyebrow{font:500 .74rem/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
 
 /* stage */
-#stage{position:relative;overflow:hidden;height:clamp(34rem,86svh,50rem);background:var(--mint);touch-action:pan-y}
-#bg,#bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 70%;display:block;z-index:0}
+#stage{position:relative;overflow:hidden;height:clamp(34rem,86svh,50rem);background:var(--wash2);touch-action:pan-y}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 70%;display:block;z-index:0}
 #stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:background .6s;
-  background:radial-gradient(ellipse 46rem 20rem at 50% 24%,var(--halo),transparent 72%),linear-gradient(transparent 72%,var(--bg)),var(--veil)}
+  background:radial-gradient(ellipse 46rem 20rem at 50% 24%,var(--halo),transparent 72%),linear-gradient(transparent 70%,var(--paper)),var(--veil)}
 #glitter{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.hero-text{position:absolute;inset:5.2rem 0 auto;text-align:center;z-index:2;pointer-events:none;display:grid;gap:1rem;justify-items:center}
-h1{font:italic 300 clamp(3.2rem,12vw,7.4rem)/.95 var(--display);letter-spacing:-.01em;text-wrap:balance;
-  text-shadow:0 0 30px var(--halo),0 0 6px var(--halo)}
+.hero-text{position:absolute;inset:5.2rem 0 auto;text-align:center;z-index:2;pointer-events:none;display:grid;gap:.9rem;justify-items:center}
+.hero-text .kicker{font:italic 400 1.25rem/1 var(--display);color:var(--soft);text-shadow:0 0 14px var(--halo)}
+h1{font:italic 300 clamp(3.2rem,12vw,7.4rem)/.95 var(--display);letter-spacing:-.01em;text-wrap:balance;text-shadow:0 0 30px var(--halo),0 0 6px var(--halo)}
 .hero-text p{max-width:27rem;color:var(--soft);font-size:1rem;text-wrap:balance;text-shadow:0 0 14px var(--halo)}
 #moon{position:absolute;top:1rem;right:max(16px,env(safe-area-inset-right,0px));z-index:6;width:2.8rem;height:2.8rem;border-radius:50%;cursor:pointer;
   background:var(--glass);border:1px solid var(--glassline);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;color:var(--ink);box-shadow:0 4px 18px var(--shadow)}
@@ -60,41 +61,54 @@ h1{font:italic 300 clamp(3.2rem,12vw,7.4rem)/.95 var(--display);letter-spacing:-
 .cr.fairy img{animation:bob 2.8s ease-in-out infinite alternate}
 @keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.6)}}
 @keyframes bob{from{transform:translateY(-4px) rotate(-2deg)}to{transform:translateY(5px) rotate(2deg)}}
-.tag{position:absolute;left:50%;top:100%;translate:-50% .15rem;white-space:nowrap;color:var(--ink);font:500 .76rem/1 var(--body);letter-spacing:.06em;
-  padding:.45rem .8rem;border-radius:2rem;background:var(--glass);border:1px solid var(--glassline);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px var(--shadow)}
+.tag{position:absolute;left:50%;top:100%;translate:-50% .15rem;white-space:nowrap;color:var(--ink);font:italic 500 1rem/1 var(--display);
+  padding:.35rem .8rem .4rem;border-radius:2rem;background:var(--glass);border:1px solid var(--glassline);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px var(--shadow)}
 .lab:hover .tag,.lab:focus-visible .tag{background:var(--rose);color:#3a1730;border-color:var(--rose)}
 
-/* sections */
-section,footer{max-width:62rem;margin:0 auto}
-section{padding-block:4rem 0}
-.head{display:grid;gap:.5rem;margin-bottom:1.8rem}
-h2{font:italic 400 clamp(2.4rem,7vw,3.6rem)/1 var(--display);text-wrap:balance}
-.about-row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:2.5rem;align-items:center}
+/* storybook sections */
+section,footer{max-width:58rem;margin:0 auto}
+section{padding-block:3.5rem 1rem}
+.sprig{display:block;width:9rem;height:auto;margin:0 auto .6rem}
+h2{font:italic 400 clamp(2.6rem,7vw,3.8rem)/1 var(--display);text-align:center;text-wrap:balance;margin-bottom:2.4rem}
+.wc{-webkit-mask:var(--m1) center/100% 100% no-repeat;mask:var(--m1) center/100% 100% no-repeat;mix-blend-mode:var(--blend);
+  filter:saturate(.72) sepia(.12) contrast(.94) brightness(1.05)}
+
+.about-row{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:3rem;align-items:center}
 .about-row>div{min-width:0}
-.me{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% 1.4rem 1.4rem/7rem 7rem 1.4rem 1.4rem;border:6px solid var(--glass);box-shadow:0 0 0 1px var(--glassline),0 18px 40px -18px var(--shadow),0 0 40px #fff3d466}
-@media (max-width:640px){.about-row{grid-template-columns:1fr;justify-items:center;text-align:center}.me{max-width:13rem}}
-.about p{max-width:38rem;margin-bottom:1rem;color:var(--soft)}
-.about p:first-of-type{font:400 clamp(1.35rem,3vw,1.6rem)/1.45 var(--display);color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.4rem}
-.card{background:var(--glass);border:1px solid var(--glassline);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  border-radius:50% 50% 1.4rem 1.4rem/5rem 5rem 1.4rem 1.4rem;padding:.7rem .7rem 1.7rem;display:flex;flex-direction:column;gap:.7rem;min-width:0;
-  box-shadow:0 14px 34px -16px var(--shadow);transition:translate .3s,box-shadow .3s}
-.card:hover{translate:0 -4px;box-shadow:0 20px 40px -16px var(--shadow)}
-.thumb{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:50% 50% .9rem .9rem/4.6rem 4.6rem .9rem .9rem;margin-bottom:.5rem;filter:saturate(.85) brightness(1.03)}
-.card>:not(.thumb){margin-inline:.9rem}
-.card .eyebrow{text-align:center;letter-spacing:.2em;font-size:.68rem}
-.card h3{font:500 1.6rem/1.15 var(--display);text-align:center;text-wrap:balance}
-.card p{color:var(--soft);text-align:center;flex:1;font-size:.96rem}
-.card a{align-self:center;font-size:.92rem}
-footer{padding-block:4.5rem 5.5rem;text-align:center}
-footer .head{justify-items:center}
-footer p{max-width:34rem;margin:0 auto 1.4rem;color:var(--soft)}
-.cat{width:min(14rem,60%);height:auto;margin:0 auto 1.2rem;display:block;filter:drop-shadow(0 10px 22px var(--shadow))}
-.contact{display:flex;gap:.8rem 1.6rem;justify-content:center;flex-wrap:wrap;align-items:center}
-.copy{font:500 .86rem var(--body);color:var(--ink);background:var(--glass);border:1px solid var(--glassline);border-radius:2rem;padding:.45rem 1rem;cursor:pointer;box-shadow:0 4px 14px var(--shadow)}
+.me{width:100%;height:auto;aspect-ratio:300/380;object-fit:cover;-webkit-mask-image:var(--mp);mask-image:var(--mp);filter:saturate(.85) brightness(1.04)}
+.about h2{text-align:left;margin-bottom:1.4rem}.about .sprig{margin-left:0}
+.about p{max-width:36rem;margin-bottom:1rem;color:var(--soft)}
+.about p.lead{font:400 clamp(1.4rem,3vw,1.7rem)/1.45 var(--display);color:var(--ink)}
+
+.projects{display:grid;gap:3.2rem}
+.proj{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.2rem;align-items:center}
+.proj:nth-child(even) .pic{order:2}
+.proj:nth-child(3n+2) .wc{-webkit-mask-image:var(--m2);mask-image:var(--m2)}
+.proj:nth-child(3n) .wc{-webkit-mask-image:var(--m3);mask-image:var(--m3)}
+.pic{display:block;transition:transform .5s}
+.pic:hover{transform:rotate(-1deg) scale(1.02)}
+.pic img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.proj .txt{min-width:0}
+.kind{font:italic 400 1.15rem/1.2 var(--display);color:var(--rose);margin-bottom:.2rem}
+.proj h3{font:500 clamp(1.8rem,4vw,2.3rem)/1.1 var(--display);margin-bottom:.6rem;text-wrap:balance}
+.proj p{color:var(--soft);margin-bottom:.9rem}
+.more{font:italic 500 1.2rem var(--display);text-decoration:underline wavy var(--rose) 1px;text-underline-offset:.3em}
+.more:hover{color:var(--ink)}
+
+footer{padding-block:4rem 5rem;text-align:center}
+footer p{max-width:32rem;margin:0 auto 1.4rem;color:var(--soft)}
+.cat{width:min(13rem,58%);height:auto;margin:-1rem auto .8rem;display:block;mix-blend-mode:var(--blend);filter:saturate(.85)}
+.contact{display:flex;gap:.6rem 1rem;justify-content:center;flex-wrap:wrap;align-items:center;font:italic 500 1.2rem var(--display)}
+.contact a{text-decoration:underline wavy var(--rose) 1px;text-underline-offset:.3em}
+.contact .dot{color:var(--rose);font-style:normal}
+#addr{font:400 1.05rem var(--body);font-style:normal}
+.copy{font:italic 500 1.1rem var(--display);color:var(--link);background:none;border:0;padding:.2rem;cursor:pointer;text-decoration:underline dotted var(--rose);text-underline-offset:.3em}
 #toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));translate:-50% 0;background:var(--toast);color:var(--toasttxt);padding:.7rem 1.1rem;border-radius:2rem;font-size:.92rem;z-index:20;box-shadow:0 4px 16px #0004}
-@media (max-width:560px){.hero-text{inset:4.4rem 0 auto}.cr{scale:.82}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cr img,#orb{animation:none}.card{transition:none}}
+@media (max-width:700px){
+  .about-row,.proj{grid-template-columns:1fr;text-align:center;gap:1.2rem}
+  .about h2{text-align:center}.about .sprig{margin-left:auto}.me{max-width:14rem;margin:0 auto}.proj:nth-child(even) .pic{order:0}
+  .hero-text{inset:4.4rem 0 auto}.cr{scale:.82}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cr img,#orb{animation:none}.pic{transition:none}}
 </style>
 </head>
 <body>
@@ -105,7 +119,7 @@ footer p{max-width:34rem;margin:0 auto 1.4rem;color:var(--soft)}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
   </button>
   <div class="hero-text gut">
-    <span class="eyebrow">Data science · UC San Diego</span>
+    <span class="kicker">data science at UC San Diego</span>
     <h1>hi, i’m Katrina</h1>
     <p>I use data to make healthcare easier and more efficient.</p>
   </div>
@@ -114,35 +128,46 @@ footer p{max-width:34rem;margin:0 auto 1.4rem;color:var(--soft)}
 
 <section class="about gut" id="about">
   <div class="about-row">
-  <img class="me" src="img/me.webp" alt="Katrina smiling" width="560" height="560">
+  <img class="me" src="img/me.webp" alt="Katrina smiling outdoors" width="560" height="560">
   <div>
-  <div class="head"><span class="eyebrow">A little about me</span><h2>About me</h2></div>
-  <p>I’m developing AI tools that reduce administrative work in clinical settings, such as drafting medical notes and organizing patient information.</p>
+  <svg class="sprig" viewBox="0 0 160 36" aria-hidden="true"><path d="M6 26C40 8 82 32 154 12" style="fill:none;stroke:var(--leaf);stroke-width:1.3;stroke-linecap:round"/><g style="fill:var(--leaf);opacity:.85"><ellipse cx="30" cy="17" rx="7" ry="2.4" transform="rotate(-35 30 17)"/><ellipse cx="44" cy="24" rx="6.5" ry="2.3" transform="rotate(28 44 24)"/><ellipse cx="108" cy="16" rx="7" ry="2.4" transform="rotate(-28 108 16)"/><ellipse cx="124" cy="22" rx="6" ry="2.2" transform="rotate(30 124 22)"/></g><g style="fill:var(--rose)"><circle cx="72" cy="22" r="3.4"/><circle cx="78" cy="19" r="3.4"/><circle cx="80" cy="25" r="3.4"/><circle cx="74" cy="27" r="3.2"/><circle cx="69" cy="25" r="3"/><circle cx="142" cy="13" r="2.4"/><circle cx="16" cy="22" r="2.2"/></g><circle cx="75" cy="23.5" r="1.6" style="fill:#fff6d8"/></svg>
+  <h2>About me</h2>
+  <p class="lead">I’m developing AI tools that reduce administrative work in clinical settings, such as drafting medical notes and organizing patient information.</p>
   <p>I also build tools that help claim adjusters review medical expenses more quickly, and I like turning results into clear dashboards so insights are easy to use.</p>
   </div>
   </div>
 </section>
 
 <section class="gut" id="projects">
-  <div class="head"><span class="eyebrow">Things I’ve made</span><h2>Projects</h2></div>
-  <div class="grid">
-    <article class="card"><img class="thumb" src="img/p-wildfire.webp" alt="" loading="lazy" width="640" height="427"><span class="eyebrow">Machine learning</span><h3>Wildfire damage prediction</h3><p>Can we predict wildfire damage before it happens? A model forecasts severity from property features with 85% accuracy.</p><a href="https://katrinasuherman.github.io/katrina-portfolio/projects/wildfire/" target="_blank" rel="noopener">Open the wildfire model</a></article>
-    <article class="card"><img class="thumb" src="img/p-healthy.webp" alt="" loading="lazy" width="640" height="427"><span class="eyebrow">Data analysis</span><h3>Healthy recipe analysis</h3><p>Are “healthy” recipes really healthy? A look at 80K+ recipes and their calories, fats and sugar.</p><a href="https://katrinasuherman.github.io/katrina-portfolio/projects/healthy/" target="_blank" rel="noopener">Open the recipe analysis</a></article>
-    <article class="card"><img class="thumb" src="img/p-ev.webp" alt="" loading="lazy" width="640" height="427"><span class="eyebrow">Data analysis</span><h3>EV trends in Washington</h3><p>How electric vehicles are spreading county by county, using registration and vehicle type data.</p><a href="https://katrinasuherman.github.io/katrina-portfolio/projects/ev/" target="_blank" rel="noopener">Open the EV trends</a></article>
-    <article class="card"><img class="thumb" src="img/p-bike.webp" alt="" loading="lazy" width="640" height="427"><span class="eyebrow">Mapbox · D3</span><h3>Bikewatching</h3><p>Interactive BlueBike traffic across Boston, with time-based filtering.</p><a href="https://katrinasuherman.github.io/bikewatching/" target="_blank" rel="noopener">Open Bikewatching</a></article>
-    <article class="card"><img class="thumb" src="img/p-or.webp" alt="" loading="lazy" width="640" height="427"><span class="eyebrow">D3 dashboard</span><h3>Inside the OR</h3><p>What affects surgery time and recovery? A dashboard of more than 6,000 operations.</p><a href="https://katrinasuherman.github.io/InsideOR/" target="_blank" rel="noopener">Open Inside the OR</a></article>
+  <svg class="sprig" viewBox="0 0 160 36" aria-hidden="true"><path d="M6 26C40 8 82 32 154 12" style="fill:none;stroke:var(--leaf);stroke-width:1.3;stroke-linecap:round"/><g style="fill:var(--leaf);opacity:.85"><ellipse cx="30" cy="17" rx="7" ry="2.4" transform="rotate(-35 30 17)"/><ellipse cx="44" cy="24" rx="6.5" ry="2.3" transform="rotate(28 44 24)"/><ellipse cx="108" cy="16" rx="7" ry="2.4" transform="rotate(-28 108 16)"/><ellipse cx="124" cy="22" rx="6" ry="2.2" transform="rotate(30 124 22)"/></g><g style="fill:var(--rose)"><circle cx="72" cy="22" r="3.4"/><circle cx="78" cy="19" r="3.4"/><circle cx="80" cy="25" r="3.4"/><circle cx="74" cy="27" r="3.2"/><circle cx="69" cy="25" r="3"/><circle cx="142" cy="13" r="2.4"/><circle cx="16" cy="22" r="2.2"/></g><circle cx="75" cy="23.5" r="1.6" style="fill:#fff6d8"/></svg>
+  <h2>Things I’ve made</h2>
+  <div class="projects">
+    <article class="proj"><a class="pic" href="https://katrinasuherman.github.io/katrina-portfolio/projects/wildfire/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="wc" src="img/p-wildfire.webp" alt="" loading="lazy" width="640" height="480"></a>
+      <div class="txt"><p class="kind">a machine learning project</p><h3>Wildfire damage prediction</h3><p>Can we predict wildfire damage before it happens? A model forecasts severity from property features with 85% accuracy.</p><a class="more" href="https://katrinasuherman.github.io/katrina-portfolio/projects/wildfire/" target="_blank" rel="noopener">Read about the wildfire model</a></div></article>
+    <article class="proj"><a class="pic" href="https://katrinasuherman.github.io/katrina-portfolio/projects/healthy/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="wc" src="img/p-healthy.webp" alt="" loading="lazy" width="640" height="480"></a>
+      <div class="txt"><p class="kind">a data analysis</p><h3>Healthy recipe analysis</h3><p>Are “healthy” recipes really healthy? A look at 80K+ recipes and their calories, fats and sugar.</p><a class="more" href="https://katrinasuherman.github.io/katrina-portfolio/projects/healthy/" target="_blank" rel="noopener">Read the recipe analysis</a></div></article>
+    <article class="proj"><a class="pic" href="https://katrinasuherman.github.io/katrina-portfolio/projects/ev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="wc" src="img/p-ev.webp" alt="" loading="lazy" width="640" height="480"></a>
+      <div class="txt"><p class="kind">a data analysis</p><h3>EV trends in Washington</h3><p>How electric vehicles are spreading county by county, using registration and vehicle type data.</p><a class="more" href="https://katrinasuherman.github.io/katrina-portfolio/projects/ev/" target="_blank" rel="noopener">Read about the EV trends</a></div></article>
+    <article class="proj"><a class="pic" href="https://katrinasuherman.github.io/bikewatching/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="wc" src="img/p-bike.webp" alt="" loading="lazy" width="640" height="480"></a>
+      <div class="txt"><p class="kind">an interactive map with Mapbox and D3</p><h3>Bikewatching</h3><p>BlueBike traffic across Boston, with filters for time of day.</p><a class="more" href="https://katrinasuherman.github.io/bikewatching/" target="_blank" rel="noopener">Open Bikewatching</a></div></article>
+    <article class="proj"><a class="pic" href="https://katrinasuherman.github.io/InsideOR/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="wc" src="img/p-or.webp" alt="" loading="lazy" width="640" height="480"></a>
+      <div class="txt"><p class="kind">a D3 dashboard</p><h3>Inside the OR</h3><p>What affects surgery time and recovery? A dashboard of more than 6,000 operations.</p><a class="more" href="https://katrinasuherman.github.io/InsideOR/" target="_blank" rel="noopener">Open Inside the OR</a></div></article>
   </div>
 </section>
 
 <footer class="gut" id="hello">
-  <div class="head"><span class="eyebrow">Get in touch</span><h2>Say hello</h2></div>
-  <img class="cat" src="img/cat.webp" alt="My cat" width="640" height="523" loading="lazy">
+  <svg class="sprig" viewBox="0 0 160 36" aria-hidden="true"><path d="M6 26C40 8 82 32 154 12" style="fill:none;stroke:var(--leaf);stroke-width:1.3;stroke-linecap:round"/><g style="fill:var(--leaf);opacity:.85"><ellipse cx="30" cy="17" rx="7" ry="2.4" transform="rotate(-35 30 17)"/><ellipse cx="44" cy="24" rx="6.5" ry="2.3" transform="rotate(28 44 24)"/><ellipse cx="108" cy="16" rx="7" ry="2.4" transform="rotate(-28 108 16)"/><ellipse cx="124" cy="22" rx="6" ry="2.2" transform="rotate(30 124 22)"/></g><g style="fill:var(--rose)"><circle cx="72" cy="22" r="3.4"/><circle cx="78" cy="19" r="3.4"/><circle cx="80" cy="25" r="3.4"/><circle cx="74" cy="27" r="3.2"/><circle cx="69" cy="25" r="3"/><circle cx="142" cy="13" r="2.4"/><circle cx="16" cy="22" r="2.2"/></g><circle cx="75" cy="23.5" r="1.6" style="fill:#fff6d8"/></svg>
+  <h2>Say hello</h2>
+  <img class="cat" src="img/cat.webp" alt="My cat peeking over a ledge" width="640" height="523" loading="lazy">
   <p>I used to live in rainy Seattle and now live in sunny San Diego. I like hiking, baking and spending time with my cat.</p>
   <div class="contact">
     <span id="addr">katyasuherman@gmail.com</span>
-    <button class="copy" id="copy" type="button">Copy email</button>
+    <button class="copy" id="copy" type="button">copy email</button>
+    <span class="dot" aria-hidden="true">✿</span>
     <a href="https://github.com/katrinasuherman" target="_blank" rel="noopener">GitHub</a>
+    <span class="dot" aria-hidden="true">✿</span>
     <a href="https://linkedin.com/in/katrinasuherman" target="_blank" rel="noopener">LinkedIn</a>
+    <span class="dot" aria-hidden="true">✿</span>
     <a href="https://katrinasuherman.github.io/katrina-portfolio/Katrina_Suherman_Resume.pdf" target="_blank" rel="noopener">Resume</a>
   </div>
 </footer>
@@ -241,10 +266,10 @@ footer p{max-width:34rem;margin:0 auto 1.4rem;color:var(--soft)}
 
   /* moon: day and night */
   var moon=document.getElementById('moon');
-  function isDark(){var a=root.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+  function isDark(){return root.classList.contains('night');}
   function syncMoon(){moon.setAttribute('aria-label',isDark()?'Switch to day':'Switch to night');}
   syncMoon();
-  moon.addEventListener('click',function(){root.setAttribute('data-theme',isDark()?'light':'dark');syncMoon();if(RM)draw(0);});
+  moon.addEventListener('click',function(){root.classList.toggle('night');syncMoon();if(RM)draw(0);});
 
   if(RM){draw(0);}
   else{
