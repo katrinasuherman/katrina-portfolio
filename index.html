@@ -118,6 +118,59 @@ a{color:var(--link)}
 .copy{border:0;background:none;cursor:pointer;font:italic 400 1.15rem var(--body);color:#a0476e;text-decoration:underline dotted #d98ba3;text-underline-offset:.3em;padding:.2rem}
 .catpic{width:min(12rem,55%);display:block;margin:.4rem 0 1rem;filter:saturate(.85)}
 #toast{position:fixed;left:50%;top:calc(6.5rem + env(safe-area-inset-top,0px));translate:-50% 0;background:var(--toast);color:var(--toasttxt);padding:.6rem 1.1rem;border-radius:2rem;font:italic 400 1.05rem var(--body);z-index:30;box-shadow:0 4px 16px #0004;max-width:calc(100vw - 32px)}
+/* game layer */
+.bang{position:absolute;left:50%;top:-1.9rem;translate:-50% 0;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;font:700 1.05rem/1 Georgia,serif;font-style:normal;
+  background:#ffd76a;color:#6b4a1f;box-shadow:0 0 0 2px #fff8,0 0 14px 4px #ffe39a99;animation:hop 1s ease-in-out infinite}
+.seen .bang{background:#cfe3bf;color:#3d5a30;box-shadow:0 0 0 2px #fff8;animation:none}
+@keyframes hop{50%{translate:-50% -.35rem}}
+.ring{position:absolute;z-index:3;width:3rem;height:1.4rem;translate:-50% -50%;border:2px solid #fffbe9;border-radius:50%;pointer-events:none;animation:ring .7s ease-out forwards;box-shadow:0 0 10px #fff8}
+@keyframes ring{from{scale:.3;opacity:1}to{scale:1.4;opacity:0}}
+.star{position:absolute;z-index:3;width:1.7rem;height:1.7rem;translate:-50% -50%;pointer-events:none;animation:float 2.4s ease-in-out infinite}
+.star::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fffbe6,#ffd76a 55%,#ffb3c8);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 6px #ffe39a)}
+.star::after{content:"";position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,#fff3c899,transparent 65%)}
+.star.got{display:none}
+@keyframes float{50%{translate:-50% -65%;rotate:12deg}}
+.quest{margin-top:.55rem;font:italic 400 1rem/1.2 var(--body);color:var(--soft);display:flex;gap:.8rem;flex-wrap:wrap}
+.quest b{font-weight:400;color:var(--ink)}
+.chk{display:inline-block;width:.85rem;height:.85rem;border:1.5px solid currentColor;border-radius:.2rem;margin-right:.35rem;vertical-align:-.05rem;position:relative}
+.done .chk{background:var(--leaf);border-color:var(--leaf)}
+.done .chk::after{content:"";position:absolute;left:.22rem;top:.02rem;width:.22rem;height:.45rem;border:solid #fff;border-width:0 2px 2px 0;rotate:40deg}
+.places button.done{opacity:.75}
+#mini{position:fixed;z-index:8;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:10.5rem;aspect-ratio:16/9;border-radius:.6rem;
+  background:url(img/village.webp) center/cover;box-shadow:0 0 0 3px var(--glass),0 8px 20px -8px var(--shadow);overflow:hidden;cursor:pointer;border:0;padding:0}
+#mini::after{content:"map";position:absolute;left:.4rem;top:.2rem;font:400 .9rem var(--hand);color:#fff;text-shadow:0 0 4px #0008}
+#mini i{position:absolute;width:.55rem;height:.55rem;border-radius:50%;translate:-50% -50%;background:#ffd76a;box-shadow:0 0 0 1.5px #fff}
+#mini i.v{background:#9cc58a}
+#mini b{position:absolute;width:.7rem;height:.7rem;border-radius:50%;translate:-50% -50%;background:#f07fa6;box-shadow:0 0 0 2px #fff,0 0 8px #f07fa6}
+#snd svg{width:1.1rem;height:1.1rem}
+/* title screen */
+#title{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:1rem max(16px,env(safe-area-inset-right,0px)) 1rem max(16px,env(safe-area-inset-left,0px));background:#28301f55;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.tcard{text-align:center;width:min(32rem,100%);padding:2.4rem 1.6rem 2rem;border-radius:1rem;background:var(--grain),radial-gradient(24rem 16rem at 50% 0,#f7dbe3aa,transparent 70%),#fbf7ee;color:#3a4535;box-shadow:0 30px 60px -20px #1a1a1488,0 0 0 1px #e6dccb;animation:open .5s ease-out}
+.tcard .pre{font:400 1.4rem/1 var(--hand);color:#d98ba3}
+.tcard h2{font:italic 400 clamp(2.8rem,10vw,4.4rem)/1 var(--display);margin:.5rem 0 .4rem}
+.tcard p{color:#69715f;margin-bottom:1.4rem}
+.start{border:0;border-radius:2rem;cursor:pointer;background:#8a6a4f;color:#fff7e6;font:400 1.6rem/1 var(--hand);padding:.9rem 2.2rem .8rem;box-shadow:inset 0 0 0 2px #6f5340,0 12px 24px -10px #3a2a2099;animation:pulse 1.6s ease-in-out infinite}
+.start:hover{background:#a07a5a}
+.keys{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;margin-top:1.4rem;font:italic 400 1rem var(--body);color:#69715f}
+.keys kbd{display:inline-block;min-width:1.6rem;padding:.05rem .35rem;border:1px solid #cdbfa8;border-bottom-width:3px;border-radius:.35rem;background:#fffdf6;font:400 .9rem/1.4 var(--body);font-style:normal;color:#3a4535}
+.skip{display:inline-block;margin-top:1rem;border:0;background:none;cursor:pointer;font:italic 400 1.05rem var(--body);color:#a0476e;text-decoration:underline dotted #d98ba3;text-underline-offset:.3em}
+/* dialogue */
+#talk{position:fixed;inset:0;z-index:30;cursor:pointer}
+.box{position:absolute;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));translate:-50% 0;width:min(40rem,calc(100% - 32px));display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:start;
+  padding:1.1rem 1.3rem 1.3rem;border-radius:.9rem;background:var(--grain),#fbf7ee;color:#3a4535;box-shadow:0 0 0 3px #8a6a4f,0 0 0 6px #fbf7ee,0 24px 50px -16px #1a1a1499;animation:open .3s ease-out}
+.box img{width:4.4rem;height:4.4rem;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 4px #d98ba3}
+.box .who{font:400 1.25rem/1 var(--hand);color:#d98ba3;margin-bottom:.35rem}
+.box .line{font:400 1.2rem/1.5 var(--body);min-height:3.6rem}
+.box .next{position:absolute;right:1rem;bottom:.5rem;font:italic 400 .95rem var(--body);color:#8a6a4f;animation:hop2 1s ease-in-out infinite}
+@keyframes hop2{50%{translate:0 -.2rem}}
+@media (max-width:640px){#mini{width:7.6rem}.hint{left:max(16px,env(safe-area-inset-left,0px));translate:none;max-width:calc(100% - 10rem);white-space:normal;font-size:.95rem}.box img{width:3.2rem;height:3.2rem}.box .line{font-size:1.08rem}}
+@media (prefers-reduced-motion:reduce){.bang,.star,.ring,.start,.box .next,.tcard,.box{animation:none}}
+.house{position:absolute;z-index:3;translate:-50% -50%;border:0;background:none;cursor:pointer;border-radius:40%}
+.house:hover,.house:focus-visible{background:radial-gradient(closest-side,#fff6d866,transparent)}
+.edge{position:fixed;z-index:7;display:flex;align-items:center;gap:.35rem;translate:-50% -50%;border:0;cursor:pointer;border-radius:2rem;padding:.3rem .75rem .3rem .4rem;
+  background:var(--wood);color:var(--woodink);font:400 1rem/1 var(--hand);white-space:nowrap;box-shadow:inset 0 0 0 2px #6f5340,0 6px 14px -6px #3a2a2099}
+.edge svg{width:1.2rem;height:1.2rem;flex:none}
+.edge.v{opacity:.6}
 @media (max-width:640px){
   .tools{flex-direction:column;align-items:flex-end}.card{max-width:calc(100% - 7.6rem);padding:.6rem .8rem .7rem}.card p{font-size:1rem}.places button{font-size:.92rem;padding:.1rem .55rem}
   .row{grid-template-columns:1fr}.row .snap{max-width:13rem;margin:0 auto 1rem}
@@ -137,16 +190,38 @@ a{color:var(--link)}
   <div class="card">
     <h1>Katrina’s village</h1>
     <p>a data scientist at UC San Diego ✿ come explore</p>
-    <nav class="places" id="places" aria-label="Places in the village"></nav>
+    <nav class="places" id="places" aria-label="Quest: places to visit"></nav>
+    <p class="quest" id="quest"><span>Quest: <b id="qv">0/4</b> places</span><span>✦ <b id="qs">0/5</b> stardrops</span></p>
   </div>
   <div class="tools">
     <button class="tbtn" id="quick" type="button">Quick view</button>
+    <button class="tbtn" id="snd" type="button" aria-label="Turn sound off" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <button class="tbtn" id="moon" type="button" aria-label="Switch to night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg></button>
   </div>
 </div>
 <p class="hint" id="hint">Tap anywhere to walk, or tap a sign</p>
 <button id="enter" type="button" hidden></button>
 <div id="toast" role="status" aria-live="polite" hidden></div>
+<button id="mini" type="button" aria-label="Village map. Tap a spot to fly there."></button>
+
+<div id="title" role="dialog" aria-modal="true" aria-label="Start the game">
+  <div class="tcard">
+    <p class="pre">a cozy portfolio adventure</p>
+    <h2>Katrina’s Village</h2>
+    <p>Fly around a little fairy village and visit each house to learn about my work in data science.</p>
+    <button class="start" id="startbtn" type="button">Start ✿</button>
+    <div class="keys" id="keys"><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> to fly</span><span><kbd>E</kbd> to enter a house</span><span>or just click where to go</span></div>
+    <button class="skip" id="skipbtn" type="button">Skip the game and see everything</button>
+  </div>
+</div>
+
+<div id="talk" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-label="Katrina says">
+    <img src="img/me.webp" alt="">
+    <div><p class="who">Katrina</p><p class="line" id="line" aria-live="polite"></p></div>
+    <span class="next" aria-hidden="true">tap to continue ▾</span>
+  </div>
+</div>
 
 <div id="book" hidden>
   <div class="page" role="dialog" aria-modal="true" tabindex="-1" data-one>
@@ -226,11 +301,15 @@ a{color:var(--link)}
   var player=document.createElement('div');player.id='player';player.innerHTML='<i></i><img src="img/fairy-twirl.webp" alt="">';world.appendChild(player);
   PLACES.forEach(function(pl){
     var b=document.createElement('button');b.className='sign';b.type='button';
-    b.innerHTML='<span>'+pl.sign+'<small>'+pl.sub+'</small></span>';b.setAttribute('aria-label','Go to the '+pl.name+': '+pl.sub);
+    b.innerHTML='<em class="bang" aria-hidden="true">!</em><span>'+pl.sign+'<small>'+pl.sub+'</small></span>';b.setAttribute('aria-label','Go to the '+pl.name+': '+pl.sub);
     b.style.animationDelay='-'+rnd(0,4)+'s';
     b.addEventListener('click',function(e){e.stopPropagation();goTo(pl);});
     world.appendChild(b);pl.el=b;
-    var nb=document.createElement('button');nb.type='button';nb.textContent=pl.sub;nb.addEventListener('click',function(){goTo(pl);hideHint();});document.getElementById('places').appendChild(nb);
+    var nb=document.createElement('button');nb.type='button';nb.innerHTML='<b class="chk" aria-hidden="true"></b>'+pl.sub;pl.nb=nb;nb.addEventListener('click',function(){goTo(pl);hideHint();});document.getElementById('places').appendChild(nb);
+    var h=document.createElement('button');h.type='button';h.className='house';h.setAttribute('aria-hidden','true');h.tabIndex=-1;
+    h.addEventListener('click',function(e){e.stopPropagation();goTo(pl);hideHint();});world.appendChild(h);pl.house=h;
+    var eg=document.createElement('button');eg.type='button';eg.className='edge';eg.hidden=true;eg.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'+pl.sub;
+    eg.setAttribute('aria-label','Fly to '+pl.sub);eg.addEventListener('click',function(){goTo(pl);hideHint();});document.body.appendChild(eg);pl.edge=eg;
     var l=document.createElement('i');l.className='lamp';world.appendChild(l);pl.lamp=l;
   });
   var cat=document.createElement('button');cat.id='cat';cat.type='button';cat.setAttribute('aria-label','Pet the sleeping cat');world.appendChild(cat);
@@ -247,7 +326,7 @@ a{color:var(--link)}
     world.style.width=WW+'px';world.style.height=WH+'px';
     P.x=P.fx*WW;P.y=P.fy*WH;
     PLACES.forEach(function(pl){pl.el.style.left=pl.sx*WW+'px';pl.el.style.top=pl.sy*WH+'px';pl.lamp.style.left=pl.x*WW+'px';pl.lamp.style.top=pl.y*WH+'px';});
-    cat.style.left=CAT.x*WW+'px';cat.style.top=CAT.y*WH+'px';zz.style.left=CAT.x*WW+10+'px';zz.style.top=CAT.y*WH-40+'px';
+    placeExtras();cat.style.left=CAT.x*WW+'px';cat.style.top=CAT.y*WH+'px';zz.style.left=CAT.x*WW+10+'px';zz.style.top=CAT.y*WH-40+'px';
     gl.width=VW*DPR;gl.height=VH*DPR;g.setTransform(DPR,0,0,DPR,0,0);
     camera(true);draw();
   }
@@ -257,18 +336,20 @@ a{color:var(--link)}
   }
   function draw(){
     world.style.transform='translate3d('+(-cam.x).toFixed(1)+'px,'+(-cam.y).toFixed(1)+'px,0)';
-    player.style.left=P.x+'px';player.style.top=P.y+'px';player.style.setProperty('--face',P.face);
+    updMini();player.style.left=P.x+'px';player.style.top=P.y+'px';player.style.setProperty('--face',P.face);
   }
 
   /* walking */
   function goTo(pl){P.goal=pl;setTarget(pl.x*WW,(pl.y+.06)*WH);}
   function setTarget(x,y){P.tx=Math.max(20,Math.min(WW-20,x));P.ty=Math.max(60,Math.min(WH-20,y));
-    if(RM){P.x=P.tx;P.y=P.ty;P.tx=null;arrive();}}
+    if(RM){P.x=P.tx;P.y=P.ty;P.tx=null;P.fx=P.x/WW;P.fy=P.y/WH;camera(true);draw();arrive();}}
   game.addEventListener('pointerdown',function(e){
     if(e.target.closest('button'))return;
-    P.goal=null;setTarget(e.clientX+cam.x,e.clientY+cam.y);sparkle(e.clientX,e.clientY,10,40);hideHint();
+    P.goal=null;setTarget(e.clientX+cam.x,e.clientY+cam.y);ringAt(e.clientX+cam.x,e.clientY+cam.y);sparkle(e.clientX,e.clientY,10,40);hideHint();
   });
   addEventListener('keydown',function(e){
+    if(!title.hidden){if(e.key==='Enter'){e.preventDefault();startGame();}return;}
+    if(!talk.hidden){if(['Enter',' ','e','E','Escape'].indexOf(e.key)>=0){e.preventDefault();e.key==='Escape'?endTalk():advance();}return;}
     if(!book.hidden){if(e.key==='Escape')closeBook();return;}
     var k=e.key.toLowerCase();
     if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].indexOf(k)>=0){keys[k]=true;P.tx=null;P.goal=null;hideHint();e.preventDefault();}
@@ -285,7 +366,7 @@ a{color:var(--link)}
   function arrive(){
     var n=nearest();
     if(P.goal&&n===P.goal){openPlace(n);P.goal=null;}
-    checkNear();
+    checkNear();checkStars();
   }
   function checkNear(){
     var n=nearest();
@@ -299,16 +380,16 @@ a{color:var(--link)}
   function openPlace(pl){
     quickOn=false;page.setAttribute('data-one','');
     page.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id==='s-'+pl.id);});
-    page.setAttribute('aria-label',pl.sub);show();
+    page.setAttribute('aria-label',pl.sub);show();visit(pl);
   }
   function show(){lastFocus=document.activeElement;book.hidden=false;page.scrollTop=0;page.focus();keys={};}
-  function closeBook(){book.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+  function closeBook(){book.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus();checkDone();}
   document.getElementById('close').addEventListener('click',closeBook);
   book.addEventListener('pointerdown',function(e){if(e.target===book)closeBook();});
   document.getElementById('quick').addEventListener('click',function(){
     page.removeAttribute('data-one');page.setAttribute('aria-label','Quick view: everything on one page');show();
   });
-  if(location.hash==='#quick'){page.removeAttribute('data-one');show();}
+  
 
   /* cat */
   var pets=0,petT;
@@ -354,6 +435,99 @@ a{color:var(--link)}
       if(p.h){g.font=(14+6*(1-p.life))+'px serif';g.fillText('♥',p.x,p.y);}else{g.beginPath();g.arc(p.x,p.y,p.r*p.life+.4,0,7);g.fill();}}
   }
 
+
+  /* ---------- game layer ---------- */
+  var title=document.getElementById('title'), talk=document.getElementById('talk'), lineEl=document.getElementById('line'), mini=document.getElementById('mini');
+  var STARS=[[.40,.30],[.585,.10],[.07,.54],[.94,.60],[.47,.95]];
+  var st={v:[],s:[],mute:false,done:false};
+  try{var sv=JSON.parse(localStorage.getItem('kv-progress')||'null');if(sv){st.v=sv.v||[];st.s=sv.s||[];st.mute=!!sv.mute;st.done=!!sv.done;}}catch(err){}
+  function save(){try{localStorage.setItem('kv-progress',JSON.stringify(st))}catch(err){}}
+  var starEls=STARS.map(function(s,i){var e=document.createElement('i');e.className='star'+(st.s.indexOf(i)>=0?' got':'');e.setAttribute('aria-hidden','true');world.appendChild(e);return e;});
+  var miniDots=PLACES.map(function(pl){var d=document.createElement('i');d.style.left=pl.x*100+'%';d.style.top=pl.y*100+'%';mini.appendChild(d);return d;});
+  var miniMe=document.createElement('b');mini.appendChild(miniMe);
+  function placeExtras(){
+    PLACES.forEach(function(pl){var h=pl.house;h.style.left=pl.x*WW+'px';h.style.top=(pl.y-.04)*WH+'px';h.style.width=WW*.15+'px';h.style.height=WH*.24+'px';});
+    starEls.forEach(function(e,i){e.style.left=STARS[i][0]*WW+'px';e.style.top=STARS[i][1]*WH+'px';});
+  }
+  function updMini(){miniMe.style.left=(P.x/WW*100)+'%';miniMe.style.top=(P.y/WH*100)+'%';}
+  mini.addEventListener('click',function(e){var r=mini.getBoundingClientRect();P.goal=null;var x=(e.clientX-r.left)/r.width*WW,y=(e.clientY-r.top)/r.height*WH;setTarget(x,y);ringAt(x,y);hideHint();});
+  function ringAt(x,y){if(RM)return;var r=document.createElement('i');r.className='ring';r.style.left=x+'px';r.style.top=y+'px';r.addEventListener('animationend',function(){r.remove()});world.appendChild(r);}
+
+  /* quest */
+  function refreshQuest(){
+    PLACES.forEach(function(pl,i){var on=st.v.indexOf(pl.id)>=0;pl.el.classList.toggle('seen',on);pl.nb.classList.toggle('done',on);pl.edge.classList.toggle('v',on);miniDots[i].classList.toggle('v',on);
+      pl.nb.setAttribute('aria-label',pl.sub+(on?', visited':', not visited yet'));});
+    document.getElementById('qv').textContent=st.v.length+'/4';document.getElementById('qs').textContent=st.s.length+'/5';
+  }
+  function visit(pl){if(st.v.indexOf(pl.id)<0){st.v.push(pl.id);save();refreshQuest();chime([660,880,1320]);}}
+  function checkStars(){
+    STARS.forEach(function(s,i){if(st.s.indexOf(i)>=0)return;
+      if(Math.hypot(s[0]*WW-P.x,s[1]*WH-(P.y-30))<Math.max(46,WW*.03)){st.s.push(i);save();starEls[i].classList.add('got');refreshQuest();
+        sparkle(s[0]*WW-cam.x,s[1]*WH-cam.y,24,60);chime([988,1319,1760]);
+        say(st.s.length<5?'You found a stardrop! ✦ '+st.s.length+' of 5':'All 5 stardrops found! You’re a true fairy ✦');}});
+  }
+  var celebrated=false;
+  function checkDone(){
+    if(st.v.length===4&&!st.done){st.done=true;save();celebrated=true;
+      for(var i=0;i<8;i++)setTimeout(function(){sparkle(rnd(.1,.9)*VW,rnd(.2,.7)*VH,26,90)},i*180);
+      chime([523,659,784,1047]);
+      talkLines(['You visited every house. Thank you for exploring my village! ✿',
+        st.s.length<5?'There are still '+(5-st.s.length)+' stardrops hiding around. And if you’d like to work together, the mushroom post office is always open.':'You even found every stardrop. If you’d like to work together, the mushroom post office is always open.']);}
+  }
+
+  /* edge arrows for off-screen houses */
+  function edges(){
+    var hb=document.querySelector('.hud .card').getBoundingClientRect().bottom, top=hb+34, pad=40;
+    PLACES.forEach(function(pl){
+      var sx=pl.x*WW-cam.x, sy=(pl.y-.05)*WH-cam.y, off=sx<pad||sx>VW-pad||sy<top||sy>VH-70;
+      if(!off||!book.hidden||!title.hidden){pl.edge.hidden=true;return;}
+      var cx=VW/2,cy=VH/2,dx=sx-cx,dy=sy-cy,k=Math.min(Math.abs((VW/2-74)/(dx||1)),Math.abs(((dy<0?cy-top:VH-110-cy))/(dy||1)));
+      pl.edge.hidden=false;pl.edge.style.left=(cx+dx*k)+'px';pl.edge.style.top=(cy+dy*k)+'px';
+      pl.edge.firstChild.style.rotate=Math.atan2(dy,dx)+'rad';
+    });
+  }
+
+  /* sound */
+  var AC=null, snd=document.getElementById('snd');
+  function syncSnd(){snd.setAttribute('aria-pressed',String(!st.mute));snd.setAttribute('aria-label',st.mute?'Turn sound on':'Turn sound off');snd.querySelector('#wave').style.opacity=st.mute?.15:1;}
+  syncSnd();
+  snd.addEventListener('click',function(){st.mute=!st.mute;save();syncSnd();if(!st.mute){ensureAudio();chime([880]);}});
+  function ensureAudio(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(err){}}
+  function chime(fs){
+    if(st.mute||!AC)return;
+    fs.forEach(function(f,i){try{var o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+i*.09;o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+.7);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+.75);}catch(err){}});
+  }
+
+  /* dialogue */
+  var lines=[],li=0,typing=null,full='';
+  function talkLines(ls){lines=ls;li=0;talk.hidden=false;keys={};showLine();}
+  function showLine(){
+    full=lines[li];clearInterval(typing);
+    if(RM){lineEl.textContent=full;typing=null;return;}
+    var n=0;lineEl.textContent='';typing=setInterval(function(){n+=2;lineEl.textContent=full.slice(0,n);if(n>=full.length){clearInterval(typing);typing=null;}},28);
+  }
+  function advance(){if(typing){clearInterval(typing);typing=null;lineEl.textContent=full;return;}li++;if(li<lines.length){showLine();chime([740]);}else endTalk();}
+  function endTalk(){clearInterval(typing);typing=null;talk.hidden=true;}
+  talk.addEventListener('click',advance);
+
+  /* title screen */
+  var startBtn=document.getElementById('startbtn');
+  if(st.v.length||st.s.length)startBtn.textContent='Continue ✿';
+  if(COARSE)document.getElementById('keys').innerHTML='<span>Tap anywhere to fly there</span><span>Tap a house or sign to go inside</span>';
+  function startGame(){
+    title.hidden=true;ensureAudio();chime([523,784]);
+    if(st.v.length||st.s.length){say('Welcome back! '+st.v.length+' of 4 houses visited.');return;}
+    talkLines(['Hi, I’m Katrina! Welcome to my little fairy village. ✿',
+      'I’m a Data Science student at UC San Diego. Each house holds a piece of my story.',
+      COARSE?'Tap anywhere to fly there, or tap a house. Visit all four houses marked with ! and look for 5 glowing stardrops.':'Fly with the arrow keys or click anywhere. Visit all four houses marked with !, press E to go inside, and look for 5 glowing stardrops.']);
+  }
+  startBtn.addEventListener('click',startGame);
+  document.getElementById('skipbtn').addEventListener('click',function(){title.hidden=true;page.removeAttribute('data-one');page.setAttribute('aria-label','Quick view: everything on one page');show();});
+  if(location.hash==='#quick'){title.hidden=true;page.removeAttribute('data-one');show();}
+  else startBtn.focus();
+  refreshQuest();
+
   /* loop */
   var last=0,trail=0;
   function frame(t){
@@ -366,12 +540,12 @@ a{color:var(--link)}
     if(vx||vy){P.x=Math.max(20,Math.min(WW-20,P.x+vx*speed*dt));P.y=Math.max(60,Math.min(WH-20,P.y+vy*speed*dt));
       if(Math.abs(vx)>.2)P.face=vx<0?-1:1;
       if(t-trail>70){trail=t;sparkle(P.x-cam.x-P.face*14,P.y-cam.y-30,1,8);}
-      P.fx=P.x/WW;P.fy=P.y/WH;checkNear();}
+      P.fx=P.x/WW;P.fy=P.y/WH;checkNear();checkStars();}
     flies.forEach(function(f){var x=(f.hx+Math.sin(t*.0003+f.ph)*f.ax)*WW,y=(f.hy+Math.cos(t*.00037+f.ph*1.7)*f.ay)*WH;f.el.style.transform='translate3d('+x+'px,'+y+'px,0)';});
-    camera(false);draw();glitter(t);
+    camera(false);draw();edges();glitter(t);
     requestAnimationFrame(frame);
   }
-  function start(){layout();checkNear();if(RM){draw();glitter(0);}else requestAnimationFrame(frame);}
+  function start(){layout();checkNear();edges();if(RM){draw();glitter(0);}else requestAnimationFrame(frame);}
   addEventListener('resize',layout);
   if(map.complete&&map.naturalWidth)start();else{map.addEventListener('load',start);map.addEventListener('error',start);}
 })();
