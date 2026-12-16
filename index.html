@@ -151,6 +151,8 @@ a{color:var(--link)}
 #mini i.v{background:#9cc58a}
 #mini b{position:absolute;width:.7rem;height:.7rem;border-radius:50%;translate:-50% -50%;background:#f07fa6;box-shadow:0 0 0 2px #fff,0 0 8px #f07fa6}
 #snd svg{width:1.1rem;height:1.1rem}
+.zoom{position:fixed;z-index:8;right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:.4rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px) + 10.5rem*9/16 + .8rem)}
+.zoom .tbtn{padding:0;font:400 1.5rem/1 var(--body)}
 /* title screen */
 #title{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:1rem max(16px,env(safe-area-inset-right,0px)) 1rem max(16px,env(safe-area-inset-left,0px));background:#28301f55;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .tcard{text-align:center;width:min(32rem,100%);padding:2.4rem 1.6rem 2rem;border-radius:1rem;background:var(--grain),radial-gradient(24rem 16rem at 50% 0,#f7dbe3aa,transparent 70%),#fbf7ee;color:#3a4535;box-shadow:0 30px 60px -20px #1a1a1488,0 0 0 1px #e6dccb;animation:open .5s ease-out}
@@ -171,7 +173,7 @@ a{color:var(--link)}
 .box .line{font:400 1.2rem/1.5 var(--body);min-height:3.6rem}
 .box .next{position:absolute;right:1rem;bottom:.5rem;font:italic 400 .95rem var(--body);color:#8a6a4f;animation:hop2 1s ease-in-out infinite}
 @keyframes hop2{50%{translate:0 -.2rem}}
-@media (max-width:640px){#mini{width:7.6rem}.hint{left:max(16px,env(safe-area-inset-left,0px));translate:none;max-width:calc(100% - 10rem);white-space:normal;font-size:.95rem}.box img{width:3.2rem;height:3.2rem}.box .line{font-size:1.08rem}}
+@media (max-width:640px){#mini{width:7.6rem}.zoom{bottom:calc(1rem + env(safe-area-inset-bottom,0px) + 7.6rem*9/16 + .8rem)}.hint{left:max(16px,env(safe-area-inset-left,0px));translate:none;max-width:calc(100% - 10rem);white-space:normal;font-size:.95rem}.box img{width:3.2rem;height:3.2rem}.box .line{font-size:1.08rem}}
 @media (prefers-reduced-motion:reduce){.bang,.star,.ring,.start,.box .next,.tcard,.box{animation:none}}
 .house{position:absolute;z-index:3;translate:-50% -50%;border:0;background:none;cursor:pointer;border-radius:40%}
 .house:hover,.house:focus-visible{background:radial-gradient(closest-side,#fff6d866,transparent)}
@@ -211,6 +213,7 @@ a{color:var(--link)}
 <button id="enter" type="button" hidden></button>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <button id="mini" type="button" aria-label="Village map. Tap a spot to fly there."></button>
+<div class="zoom" role="group" aria-label="Zoom"><button class="tbtn" id="zin" type="button" aria-label="Zoom in">+</button><button class="tbtn" id="zout" type="button" aria-label="Zoom out">−</button></div>
 
 <div id="title" role="dialog" aria-modal="true" aria-label="Start the game">
   <div class="tcard">
@@ -218,7 +221,7 @@ a{color:var(--link)}
     <h2>Katrina’s Village</h2>
     <p>Fly around a little fairy village and visit each house to learn about my work in data science.</p>
     <button class="start" id="startbtn" type="button">Start ✿</button>
-    <div class="keys" id="keys"><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> to fly</span><span><kbd>E</kbd> to enter a house</span><span>or just click where to go</span></div>
+    <div class="keys" id="keys"><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> to fly</span><span><kbd>E</kbd> to enter a house</span><span>or just click where to go</span><span>scroll or <kbd>+</kbd><kbd>−</kbd> to zoom</span></div>
     <button class="skip" id="skipbtn" type="button">Skip the game and see everything</button>
   </div>
 </div>
@@ -337,14 +340,16 @@ a{color:var(--link)}
     PLACES.forEach(function(pl){pl.el.style.left=pl.sx*WW+'px';pl.el.style.top=pl.sy*WH+'px';pl.lamp.style.left=pl.x*WW+'px';pl.lamp.style.top=pl.y*WH+'px';});
     placeExtras();cat.style.left=CAT.x*WW+'px';cat.style.top=CAT.y*WH+'px';zz.style.left=CAT.x*WW+10+'px';zz.style.top=CAT.y*WH-40+'px';
     gl.width=VW*DPR;gl.height=VH*DPR;g.setTransform(DPR,0,0,DPR,0,0);
-    camera(true);draw();
+    Zmin=Math.min(VW/WW,VH/WH);Zt=clampZ(Zt);camera(true);draw();
   }
+  function axis(full,view,want){return full<=view?(full-view)/2:Math.max(0,Math.min(full-view,want));}
   function camera(snap){
-    var cx=Math.max(0,Math.min(WW-VW,P.x-VW/2)), cy=Math.max(0,Math.min(WH-VH,P.y-VH*.55));
+    if(snap||RM)Z=Zt;else Z+=(Zt-Z)*.18;
+    var cx=axis(WW*Z,VW,P.x*Z-VW/2), cy=axis(WH*Z,VH,P.y*Z-VH*.55);
     if(snap||RM){cam.x=cx;cam.y=cy;}else{cam.x+=(cx-cam.x)*.08;cam.y+=(cy-cam.y)*.08;}
   }
   function draw(){
-    world.style.transform='translate3d('+(-cam.x).toFixed(1)+'px,'+(-cam.y).toFixed(1)+'px,0)';
+    world.style.transform='translate3d('+(-cam.x).toFixed(1)+'px,'+(-cam.y).toFixed(1)+'px,0) scale('+Z.toFixed(4)+')';
     updMini();player.style.left=P.x+'px';player.style.top=P.y+'px';player.style.setProperty('--face',P.face);
   }
 
@@ -352,15 +357,33 @@ a{color:var(--link)}
   function goTo(pl){P.goal=pl;setTarget(pl.x*WW,(pl.y+.06)*WH);}
   function setTarget(x,y){P.tx=Math.max(20,Math.min(WW-20,x));P.ty=Math.max(60,Math.min(WH-20,y));
     if(RM){P.x=P.tx;P.y=P.ty;P.tx=null;P.fx=P.x/WW;P.fy=P.y/WH;camera(true);draw();arrive();}}
+  /* zoom: pinch, wheel/trackpad, +/- */
+  var Z=1,Zt=1,Zmin=.5,ZMAX=2.2,touches={},pinch=null;
+  function clampZ(z){return Math.max(Zmin,Math.min(ZMAX,z));}
+  function setZoom(z){Zt=clampZ(z);if(RM){camera(true);draw();edges();}}
   game.addEventListener('pointerdown',function(e){
     if(e.target.closest('button'))return;
-    P.goal=null;setTarget(e.clientX+cam.x,e.clientY+cam.y);ringAt(e.clientX+cam.x,e.clientY+cam.y);sparkle(e.clientX,e.clientY,10,40);hideHint();
+    touches[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(touches);
+    if(ids.length===2){var a=touches[ids[0]],b=touches[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:Zt};P.tx=null;P.goal=null;hideHint();return;}
+    if(ids.length>2)return;
+    P.goal=null;var wx=(e.clientX+cam.x)/Z,wy=(e.clientY+cam.y)/Z;setTarget(wx,wy);ringAt(wx,wy);sparkle(e.clientX,e.clientY,10,40);hideHint();
   });
+  game.addEventListener('pointermove',function(e){
+    if(!touches[e.pointerId])return;touches[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(touches);if(pinch&&ids.length===2){var a=touches[ids[0]],b=touches[ids[1]];setZoom(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d);}
+  });
+  function lift(e){delete touches[e.pointerId];if(Object.keys(touches).length<2)pinch=null;}
+  game.addEventListener('pointerup',lift);game.addEventListener('pointercancel',lift);game.addEventListener('pointerleave',lift);
+  game.addEventListener('wheel',function(e){e.preventDefault();setZoom(Zt*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)));hideHint();},{passive:false});
+  document.getElementById('zin').addEventListener('click',function(){setZoom(Zt*1.35);});
+  document.getElementById('zout').addEventListener('click',function(){setZoom(Zt/1.35);});
   addEventListener('keydown',function(e){
     if(!title.hidden){if(e.key==='Enter'){e.preventDefault();startGame();}return;}
     if(!talk.hidden){if(['Enter',' ','e','E','Escape'].indexOf(e.key)>=0){e.preventDefault();e.key==='Escape'?endTalk():advance();}return;}
     if(!book.hidden){if(e.key==='Escape')closeBook();return;}
     var k=e.key.toLowerCase();
+    if(k==='+'||k==='='){setZoom(Zt*1.25);return;}if(k==='-'||k==='_'){setZoom(Zt/1.25);return;}
     if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].indexOf(k)>=0){keys[k]=true;P.tx=null;P.goal=null;hideHint();e.preventDefault();}
     if((k==='e'||k==='enter'||k===' ')&&near&&document.activeElement===document.body){e.preventDefault();openPlace(near);}
   });
@@ -472,7 +495,7 @@ a{color:var(--link)}
   function checkStars(){
     STARS.forEach(function(s,i){if(st.s.indexOf(i)>=0)return;
       if(Math.hypot(s[0]*WW-P.x,s[1]*WH-(P.y-30))<Math.max(46,WW*.03)){st.s.push(i);save();starEls[i].classList.add('got');refreshQuest();
-        sparkle(s[0]*WW-cam.x,s[1]*WH-cam.y,24,60);chime([988,1319,1760]);
+        sparkle(s[0]*WW*Z-cam.x,s[1]*WH*Z-cam.y,24,60);chime([988,1319,1760]);
         say(st.s.length<5?'You found a stardrop! ✦ '+st.s.length+' of 5':'All 5 stardrops found! You’re a true fairy ✦');}});
   }
   var celebrated=false;
@@ -488,7 +511,7 @@ a{color:var(--link)}
   function edges(){
     var hb=document.querySelector('.hud .card').getBoundingClientRect().bottom, top=hb+34, pad=40;
     PLACES.forEach(function(pl){
-      var sx=pl.x*WW-cam.x, sy=(pl.y-.05)*WH-cam.y, off=sx<pad||sx>VW-pad||sy<top||sy>VH-70;
+      var sx=pl.x*WW*Z-cam.x, sy=(pl.y-.05)*WH*Z-cam.y, off=sx<pad||sx>VW-pad||sy<top||sy>VH-70;
       if(!off||!book.hidden||!title.hidden){pl.edge.hidden=true;return;}
       var cx=VW/2,cy=VH/2,dx=sx-cx,dy=sy-cy,k=Math.min(Math.abs((VW/2-74)/(dx||1)),Math.abs(((dy<0?cy-top:VH-110-cy))/(dy||1)));
       pl.edge.hidden=false;pl.edge.style.left=(cx+dx*k)+'px';pl.edge.style.top=(cy+dy*k)+'px';
@@ -523,7 +546,7 @@ a{color:var(--link)}
   /* title screen */
   var startBtn=document.getElementById('startbtn');
   if(st.v.length||st.s.length)startBtn.textContent='Continue ✿';
-  if(COARSE)document.getElementById('keys').innerHTML='<span>Tap anywhere to fly there</span><span>Tap a house or sign to go inside</span>';
+  if(COARSE)document.getElementById('keys').innerHTML='<span>Tap anywhere to fly there</span><span>Tap a house or sign to go inside</span><span>Pinch to zoom in and out</span>';
   function startGame(){
     title.hidden=true;ensureAudio();chime([523,784]);
     if(st.v.length||st.s.length){say('Welcome back! '+st.v.length+' of 4 houses visited.');return;}
@@ -548,7 +571,7 @@ a{color:var(--link)}
       if(dd<speed*dt){P.x=P.tx;P.y=P.ty;P.tx=null;arrive();}else{vx=dx/dd;vy=dy/dd;}}
     if(vx||vy){P.x=Math.max(20,Math.min(WW-20,P.x+vx*speed*dt));P.y=Math.max(60,Math.min(WH-20,P.y+vy*speed*dt));
       if(Math.abs(vx)>.2)P.face=vx<0?-1:1;
-      if(t-trail>70){trail=t;sparkle(P.x-cam.x-P.face*14,P.y-cam.y-30,1,8);}
+      if(t-trail>70){trail=t;sparkle(P.x*Z-cam.x-P.face*14*Z,P.y*Z-cam.y-30*Z,1,8);}
       P.fx=P.x/WW;P.fy=P.y/WH;checkNear();checkStars();}
     flies.forEach(function(f){var x=(f.hx+Math.sin(t*.0003+f.ph)*f.ax)*WW,y=(f.hy+Math.cos(t*.00037+f.ph*1.7)*f.ay)*WH;f.el.style.transform='translate3d('+x+'px,'+y+'px,0)';});
     camera(false);draw();edges();glitter(t);
