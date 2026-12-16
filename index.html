@@ -69,12 +69,33 @@ a{color:var(--link)}
 /* HUD */
 .hud{position:fixed;z-index:8;top:calc(.9rem + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));
   display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;pointer-events:none}
-.card{pointer-events:auto;background:var(--glass);border:1px solid var(--glassline);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:1.1rem;padding:.75rem 1.1rem .85rem;box-shadow:0 8px 24px -10px var(--shadow);min-width:0}
-.card h1{font:italic 400 clamp(1.7rem,4.5vw,2.4rem)/1 var(--display)}
-.card p{font:400 1.2rem/1.2 var(--hand);color:var(--soft);margin-top:.35rem}
-.places{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
-.places button{border:1px solid #6f534055;background:#8a6a4f14;border-radius:2rem;padding:.2rem .7rem;cursor:pointer;font:italic 400 1rem/1.4 var(--body);color:var(--ink)}
-.places button:hover{background:var(--wood);color:var(--woodink)}
+.card{position:relative;pointer-events:auto;min-width:0;padding:1.15rem 1.3rem 1rem;rotate:-.8deg;color:#3a4535;
+  background:var(--grain),radial-gradient(18rem 9rem at 0 0,#f7dbe377,transparent 70%),radial-gradient(16rem 9rem at 100% 100%,#e2ecd677,transparent 70%),#fbf5e8;
+  border-radius:.35rem .6rem .45rem .7rem;box-shadow:0 1px 0 #fff inset,0 0 0 1px #e6d9c2,0 14px 28px -14px #3a2a2088}
+.card::before{content:"";position:absolute;inset:.4rem;border:1.5px dashed #d9c6a6;border-radius:.3rem;pointer-events:none}
+.card::after{content:"";position:absolute;top:-.7rem;left:50%;width:6rem;height:1.4rem;translate:-50% 0;rotate:-3deg;background:var(--tape);mix-blend-mode:multiply;
+  clip-path:polygon(0 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,0 100%,4% 75%,0 50%,4% 25%)}
+.card h1{font:italic 400 clamp(1.7rem,4.5vw,2.3rem)/1 var(--display)}
+.card .sub{font:400 1.12rem/1.2 var(--hand);color:#7b8371;margin-top:.3rem}
+.qhead{display:flex;align-items:center;gap:.5rem;margin-top:.7rem;font:400 1.1rem/1 var(--hand);color:#d98ba3}
+.qhead::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,#d9c6a6 0 .35rem,transparent .35rem .6rem)}
+.places{display:flex;flex-wrap:wrap;gap:.15rem 1rem;margin-top:.35rem}
+.places button{display:inline-flex;align-items:center;gap:.3rem;border:0;background:none;padding:.15rem 0;cursor:pointer;font:italic 400 1.08rem/1.3 var(--body);color:#3a4535;position:relative}
+.places button svg{width:1.35rem;height:1.35rem;flex:none;overflow:visible}
+.places .bloom{opacity:0;scale:.3;transform-origin:12px 9px;transition:opacity .4s,scale .5s cubic-bezier(.3,1.6,.5,1)}
+.places .bud{transition:opacity .3s}
+.places button.done .bloom{opacity:1;scale:1}.places button.done .bud{opacity:0}
+.places button .lbl{position:relative}
+.places button.done .lbl{color:#7b8371}
+.places button.done .lbl::after{content:"";position:absolute;left:-.1rem;right:-.1rem;top:55%;height:.35rem;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3q2.5-3 5 0t5 0 5 0 5 0' fill='none' stroke='%23e08aa8' stroke-width='1.6'/%3E%3C/svg%3E") 0 0/1.2rem 100% repeat-x}
+.places button:hover .lbl{color:#a0476e}
+.quest{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;font:400 1.05rem/1 var(--hand);color:#7b8371}
+.stars{display:inline-flex;gap:.15rem}
+.stars svg{width:1.05rem;height:1.05rem;transition:scale .4s cubic-bezier(.3,1.6,.5,1)}
+.stars svg path{fill:#fff8;stroke:#c9b48e;stroke-width:1.4}
+.stars svg.on{scale:1.15}.stars svg.on path{fill:#ffd76a;stroke:#e0a93a;filter:drop-shadow(0 0 3px #ffe39a)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .tools{display:flex;gap:.5rem;pointer-events:auto;flex-shrink:0}
 .tbtn{height:2.8rem;min-width:2.8rem;padding:0 1rem;border-radius:2rem;border:1px solid var(--glassline);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px -8px var(--shadow);font:italic 400 1.1rem var(--body)}
@@ -156,12 +177,6 @@ a{color:var(--link)}
 .star::after{content:"";position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,#fff3c899,transparent 65%)}
 .star.got{display:none}
 @keyframes float{50%{translate:-50% -65%;rotate:12deg}}
-.quest{margin-top:.55rem;font:italic 400 1rem/1.2 var(--body);color:var(--soft);display:flex;gap:.8rem;flex-wrap:wrap}
-.quest b{font-weight:400;color:var(--ink)}
-.chk{display:inline-block;width:.85rem;height:.85rem;border:1.5px solid currentColor;border-radius:.2rem;margin-right:.35rem;vertical-align:-.05rem;position:relative}
-.done .chk{background:var(--leaf);border-color:var(--leaf)}
-.done .chk::after{content:"";position:absolute;left:.22rem;top:.02rem;width:.22rem;height:.45rem;border:solid #fff;border-width:0 2px 2px 0;rotate:40deg}
-.places button.done{opacity:.75}
 #mini{position:fixed;z-index:8;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:10.5rem;aspect-ratio:16/9;border-radius:.6rem;
   background:url(img/village.webp) center/cover;box-shadow:0 0 0 3px var(--glass),0 8px 20px -8px var(--shadow);overflow:hidden;cursor:pointer;border:0;padding:0}
 #mini::after{content:"map";position:absolute;left:.4rem;top:.2rem;font:400 .9rem var(--hand);color:#fff;text-shadow:0 0 4px #0008}
@@ -200,7 +215,7 @@ a{color:var(--link)}
 .edge svg{width:1.2rem;height:1.2rem;flex:none}
 .edge.v{opacity:.6}
 @media (max-width:640px){
-  .tools{flex-direction:column;align-items:flex-end}.card{max-width:calc(100% - 7.6rem);padding:.6rem .8rem .7rem}.card p{font-size:1rem}.places button{font-size:.92rem;padding:.1rem .55rem}
+  .tools{flex-direction:column;align-items:flex-end}.card{max-width:calc(100% - 7.2rem);padding:.85rem .9rem .75rem}.card .sub{font-size:.98rem}.places{gap:0 .7rem}.places button{font-size:.98rem}.qhead{font-size:1rem}
   .row{grid-template-columns:1fr}.row .snap{max-width:13rem;margin:0 auto 1rem}
   .projects{grid-template-columns:1fr}.sign span{font-size:1.25rem;padding:.6rem .9rem .55rem}.sign small{font-size:.9rem}#player{width:3.8rem}}
 @media (prefers-reduced-motion:reduce){.sign,#player img,#player i,.fly img,#enter,.zz,.page{animation:none}}
@@ -217,9 +232,10 @@ a{color:var(--link)}
 <div class="hud">
   <div class="card">
     <h1>Katrina’s village</h1>
-    <p>a data scientist at UC San Diego ✿ come explore</p>
+    <p class="sub">a data scientist at UC San Diego ✿ come explore</p>
+    <p class="qhead">today’s quests</p>
     <nav class="places" id="places" aria-label="Quest: places to visit"></nav>
-    <p class="quest" id="quest"><span>Quest: <b id="qv">0/4</b> places</span><span>✦ <b id="qs">0/5</b> stardrops</span></p>
+    <p class="quest" id="quest"><span class="stars" id="stars5" aria-hidden="true"></span>stardrops<span class="sr" id="qsr"></span></p>
   </div>
   <div class="tools">
     <button class="tbtn" id="quick" type="button">Quick view</button>
@@ -335,7 +351,7 @@ a{color:var(--link)}
     b.style.animationDelay='-'+rnd(0,4)+'s';
     b.addEventListener('click',function(e){e.stopPropagation();goTo(pl);});
     world.appendChild(b);pl.el=b;
-    var nb=document.createElement('button');nb.type='button';nb.innerHTML='<b class="chk" aria-hidden="true"></b>'+pl.sub;pl.nb=nb;nb.addEventListener('click',function(){goTo(pl);hideHint();});document.getElementById('places').appendChild(nb);
+    var nb=document.createElement('button');nb.type='button';nb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23v-9" stroke="#8fae7a" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M12 17c-2.5-.3-4-1.6-4.6-3.4 2.3 0 3.9.9 4.6 2.6" fill="#a9c592"/><g class="bud"><path d="M12 3.5c2.9 2 4 4.7 3.2 7.6-.7 2.4-5.7 2.4-6.4 0C8 8.2 9.1 5.5 12 3.5z" fill="#fde4ec" stroke="#e08aa8" stroke-width="1.3"/><path d="M12 4.5v7" stroke="#e08aa8" stroke-width="1"/></g><g class="bloom"><g fill="#f39ab7"><circle cx="12" cy="4.6" r="3.1"/><circle cx="16.4" cy="7.8" r="3.1"/><circle cx="14.7" cy="12.9" r="3.1"/><circle cx="9.3" cy="12.9" r="3.1"/><circle cx="7.6" cy="7.8" r="3.1"/></g><circle cx="12" cy="9" r="2.3" fill="#ffd76a"/></g></svg><span class="lbl">'+pl.sub+'</span>';pl.nb=nb;nb.addEventListener('click',function(){goTo(pl);hideHint();});document.getElementById('places').appendChild(nb);
     var h=document.createElement('button');h.type='button';h.className='house';h.setAttribute('aria-hidden','true');h.tabIndex=-1;
     h.addEventListener('click',function(e){e.stopPropagation();goTo(pl);hideHint();});h.addEventListener('pointerenter',function(){b.classList.add('hot')});h.addEventListener('pointerleave',function(){b.classList.remove('hot')});world.appendChild(h);pl.house=h;
     var eg=document.createElement('button');eg.type='button';eg.className='edge';eg.hidden=true;eg.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'+pl.sub;
@@ -510,7 +526,7 @@ a{color:var(--link)}
   function refreshQuest(){
     PLACES.forEach(function(pl,i){var on=st.v.indexOf(pl.id)>=0;pl.el.classList.toggle('seen',on);pl.el.querySelector('.bang').textContent=on?'✓':'!';pl.el.querySelector('.cta').textContent=on?'✓ visited, go again ›':(COARSE?'tap to visit ›':'click to visit ›');pl.nb.classList.toggle('done',on);pl.edge.classList.toggle('v',on);miniDots[i].classList.toggle('v',on);
       pl.nb.setAttribute('aria-label',pl.sub+(on?', visited':', not visited yet'));});
-    document.getElementById('qv').textContent=st.v.length+'/4';document.getElementById('qs').textContent=st.s.length+'/5';
+    var sh='';for(var q=0;q<5;q++)sh+='<svg'+(q<st.s.length?' class="on"':'')+' viewBox="0 0 24 24"><path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.6 6.2 19.8l1.5-6.4L2.8 9.1l6.5-.6z" stroke-linejoin="round"/></svg>';document.getElementById('stars5').innerHTML=sh;document.getElementById('qsr').textContent=st.v.length+' of 4 houses visited, '+st.s.length+' of 5 stardrops found';
   }
   function visit(pl){if(st.v.indexOf(pl.id)<0){st.v.push(pl.id);save();refreshQuest();chime([660,880,1320]);}}
   function checkStars(){
