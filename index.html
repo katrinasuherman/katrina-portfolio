@@ -29,8 +29,8 @@ a{color:var(--link)}
 /* world */
 #game{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:pointer;background:#cfdcc0}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-#map{position:absolute;left:-30%;top:-30%;width:160%;height:160%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
-#world::after{content:"";position:absolute;inset:-30%;pointer-events:none;background:var(--night);opacity:var(--nightamt);mix-blend-mode:multiply;transition:opacity 1s}
+#map{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#world::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--night);opacity:var(--nightamt);mix-blend-mode:multiply;transition:opacity 1s}
 .lamp{position:absolute;width:16rem;height:16rem;translate:-50% -50%;border-radius:50%;pointer-events:none;z-index:2;opacity:0;transition:opacity 1.2s;
   background:radial-gradient(circle,#ffe6a8aa,#ffd27a33 40%,transparent 70%);mix-blend-mode:screen}
 .night .lamp{opacity:1}
@@ -187,7 +187,7 @@ a{color:var(--link)}
 .star.got{display:none}
 @keyframes float{50%{translate:-50% -65%;rotate:12deg}}
 #mini{position:fixed;z-index:8;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:10.5rem;aspect-ratio:16/9;border-radius:.6rem;
-  background:url(img/village-big.webp) center/cover;box-shadow:0 0 0 3px var(--glass),0 8px 20px -8px var(--shadow);overflow:hidden;cursor:pointer;border:0;padding:0}
+  background:url(img/village.webp) center/cover;box-shadow:0 0 0 3px var(--glass),0 8px 20px -8px var(--shadow);overflow:hidden;cursor:pointer;border:0;padding:0}
 #mini::after{content:"map";position:absolute;left:.4rem;top:.2rem;font:400 .9rem var(--hand);color:#fff;text-shadow:0 0 4px #0008}
 #mini i{position:absolute;width:.55rem;height:.55rem;border-radius:50%;translate:-50% -50%;background:#ffd76a;box-shadow:0 0 0 1.5px #fff}
 #mini i.v{background:#9cc58a}
@@ -233,7 +233,7 @@ a{color:var(--link)}
 <body>
 <div id="game" aria-label="Fairy village map. Use the signs or the arrow keys to visit places.">
   <div id="world">
-    <img id="map" src="img/village-big.webp" alt="" draggable="false">
+    <img id="map" src="img/village.webp" alt="" draggable="false">
   </div>
 </div>
 <canvas id="glitter" aria-hidden="true"></canvas>
@@ -370,8 +370,8 @@ a{color:var(--link)}
   var cat=document.createElement('button');cat.id='cat';cat.type='button';cat.setAttribute('aria-label','Pet the sleeping cat');world.appendChild(cat);
   var zz=document.createElement('span');zz.className='zz';zz.textContent='z z';zz.setAttribute('aria-hidden','true');world.appendChild(zz);
   var flies=[];
-  if(!RM)for(var i=0;i<10;i++){var f=document.createElement('div');f.className='fly';f.innerHTML='<img src="img/butterfly.webp" alt="">';f.firstChild.style.filter='hue-rotate('+rnd(-60,80)+'deg) drop-shadow(0 0 6px #fff8)';world.appendChild(f);
-    flies.push({el:f,hx:rnd(-.2,1.2),hy:rnd(-.15,1.15),ph:rnd(0,6.28),ax:rnd(.02,.06),ay:rnd(.02,.05)});}
+  if(!RM)for(var i=0;i<6;i++){var f=document.createElement('div');f.className='fly';f.innerHTML='<img src="img/butterfly.webp" alt="">';f.firstChild.style.filter='hue-rotate('+rnd(-60,80)+'deg) drop-shadow(0 0 6px #fff8)';world.appendChild(f);
+    flies.push({el:f,hx:rnd(.1,.9),hy:rnd(.12,.88),ph:rnd(0,6.28),ax:rnd(.02,.06),ay:rnd(.02,.05)});}
 
   function layout(){
     VW=innerWidth;VH=innerHeight;
@@ -383,11 +383,9 @@ a{color:var(--link)}
     PLACES.forEach(function(pl){pl.el.style.left=pl.sx*WW+'px';pl.el.style.top=pl.sy*WH+'px';pl.lamp.style.left=pl.x*WW+'px';pl.lamp.style.top=pl.y*WH+'px';});
     placeExtras();cat.style.left=CAT.x*WW+'px';cat.style.top=CAT.y*WH+'px';zz.style.left=CAT.x*WW+10+'px';zz.style.top=CAT.y*WH-40+'px';
     gl.width=VW*DPR;gl.height=VH*DPR;g.setTransform(DPR,0,0,DPR,0,0);
-    Zmin=Math.min(VW/(WW*(1+2*EXT)),VH/(WH*(1+2*EXT)));Zt=clampZ(Zt);camera(true);draw();
+    Zmin=Math.min(VW/WW,VH/WH);Zt=clampZ(Zt);camera(true);draw();
   }
-  var EXT=.3;
-  function axis(full,view,want){var lo=-EXT*full,hi=(1+EXT)*full,span=hi-lo;return span<=view?lo-(view-span)/2:Math.max(lo,Math.min(hi-view,want));}
-  function clampX(x){return Math.max(-EXT*WW+20,Math.min(WW*(1+EXT)-20,x));}function clampY(y){return Math.max(-EXT*WH+60,Math.min(WH*(1+EXT)-20,y));}
+  function axis(full,view,want){return full<=view?(full-view)/2:Math.max(0,Math.min(full-view,want));}
   var cc={x:0,y:0},follow=true,fling={x:0,y:0};
   function camera(snap){
     if(snap||RM)Z=Zt;else{Z+=(Zt-Z)*.22;if(Math.abs(Zt-Z)<.0008)Z=Zt;}
@@ -405,7 +403,7 @@ a{color:var(--link)}
 
   /* walking */
   function goTo(pl){P.goal=pl;setTarget(pl.x*WW,(pl.y+.06)*WH);}
-  function setTarget(x,y){follow=true;fling.x=fling.y=0;P.tx=clampX(x);P.ty=clampY(y);
+  function setTarget(x,y){follow=true;fling.x=fling.y=0;P.tx=Math.max(20,Math.min(WW-20,x));P.ty=Math.max(60,Math.min(WH-20,y));
     if(RM){P.x=P.tx;P.y=P.ty;P.tx=null;P.fx=P.x/WW;P.fy=P.y/WH;camera(true);draw();arrive();}}
   /* zoom: pinch, wheel/trackpad, +/- */
   var Z=1,Zt=1,Zmin=.5,ZMAX=2.2,touches={},pinch=null;
@@ -534,20 +532,20 @@ a{color:var(--link)}
 
   /* ---------- game layer ---------- */
   var title=document.getElementById('title'), talk=document.getElementById('talk'), lineEl=document.getElementById('line'), mini=document.getElementById('mini');
-  var STARS=[[.492,.475],[.585,.10],[-.17,.22],[1.19,.8],[.47,.95]];
+  var STARS=[[.492,.475],[.585,.10],[.07,.54],[.94,.60],[.47,.95]];
   var st={v:[],s:[],mute:false,done:false};
   try{var sv=JSON.parse(localStorage.getItem('kv-progress')||'null');if(sv){st.v=sv.v||[];st.s=sv.s||[];st.mute=!!sv.mute;st.done=!!sv.done;}}catch(err){}
   function save(){try{localStorage.setItem('kv-progress',JSON.stringify(st))}catch(err){}}
   var starEls=STARS.map(function(s,i){var e=document.createElement('i');e.className='star'+(st.s.indexOf(i)>=0?' got':'');e.setAttribute('aria-hidden','true');world.appendChild(e);return e;});
-  var miniDots=PLACES.map(function(pl){var d=document.createElement('i');d.style.left=(EXT+pl.x)/(1+2*EXT)*100+'%';d.style.top=(EXT+pl.y)/(1+2*EXT)*100+'%';mini.appendChild(d);return d;});
+  var miniDots=PLACES.map(function(pl){var d=document.createElement('i');d.style.left=pl.x*100+'%';d.style.top=pl.y*100+'%';mini.appendChild(d);return d;});
   var miniMe=document.createElement('b');mini.appendChild(miniMe);
   function placeExtras(){
     PLACES.forEach(function(pl){var h=pl.house;h.style.left=pl.x*WW+'px';h.style.top=(pl.y-.04)*WH+'px';h.style.width=WW*.15+'px';h.style.height=WH*.24+'px';});
     starEls.forEach(function(e,i){e.style.left=STARS[i][0]*WW+'px';e.style.top=STARS[i][1]*WH+'px';});
     placePond();
   }
-  function updMini(){miniMe.style.left=((EXT+P.x/WW)/(1+2*EXT)*100)+'%';miniMe.style.top=((EXT+P.y/WH)/(1+2*EXT)*100)+'%';}
-  mini.addEventListener('click',function(e){var r=mini.getBoundingClientRect();P.goal=null;var x=((e.clientX-r.left)/r.width*(1+2*EXT)-EXT)*WW,y=((e.clientY-r.top)/r.height*(1+2*EXT)-EXT)*WH;setTarget(x,y);ringAt(x,y);hideHint();});
+  function updMini(){miniMe.style.left=(P.x/WW*100)+'%';miniMe.style.top=(P.y/WH*100)+'%';}
+  mini.addEventListener('click',function(e){var r=mini.getBoundingClientRect();P.goal=null;var x=(e.clientX-r.left)/r.width*WW,y=(e.clientY-r.top)/r.height*WH;setTarget(x,y);ringAt(x,y);hideHint();});
   function ringAt(x,y){if(RM)return;var r=document.createElement('i');r.className='ring';r.style.left=x+'px';r.style.top=y+'px';r.addEventListener('animationend',function(){r.remove()});world.appendChild(r);}
 
   /* quest */
@@ -692,7 +690,7 @@ a{color:var(--link)}
     else if(P.tx!==null){var dx=P.tx-P.x,dy=P.ty-P.y,dd=Math.hypot(dx,dy);
       if(dd<speed*dt){P.x=P.tx;P.y=P.ty;P.tx=null;arrive();}else{vx=dx/dd;vy=dy/dd;}}
     if(vx||vy)lastMove=t;player.classList.toggle('idle',t-lastMove>5000);
-    if(vx||vy){P.x=clampX(P.x+vx*speed*dt);P.y=clampY(P.y+vy*speed*dt);
+    if(vx||vy){P.x=Math.max(20,Math.min(WW-20,P.x+vx*speed*dt));P.y=Math.max(60,Math.min(WH-20,P.y+vy*speed*dt));
       if(Math.abs(vx)>.2)P.face=vx<0?-1:1;
       if(t-trail>70){trail=t;sparkle(P.x*Z-cam.x-P.face*14*Z,P.y*Z-cam.y-30*Z,1,8);}
       P.fx=P.x/WW;P.fy=P.y/WH;checkNear();checkStars();}
