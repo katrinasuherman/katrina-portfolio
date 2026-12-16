@@ -345,7 +345,7 @@ a{color:var(--link)}
 
   /* places, in fractions of the map image */
   var ICONS={"cottage": "<path d=\"M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z\" fill=\"currentColor\"/>", "workshop": "<path d=\"M4 20v-8h3.4v8zm6.3 0V5h3.4v15zm6.3 0v-5.5H20V20z\" fill=\"currentColor\"/>", "bakery": "<path d=\"M5.5 12.5h13l-1.6 8H7.1zM4.6 11.5a7.4 5.2 0 0 1 14.8 0z\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"4.6\" r=\"1.6\" fill=\"#f3a6bf\"/>", "post": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"m3.5 7 8.5 6.5L20.5 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/>"};
-  var PLACES=[{"id": "cottage", "name": "cottage", "sign": "Cottage", "sub": "about me", "verb": "Step inside the cottage", "x": 0.27, "y": 0.34, "sx": 0.235, "sy": 0.13}, {"id": "workshop", "name": "workshop", "sign": "Workshop", "sub": "projects", "verb": "Open the workshop", "x": 0.72, "y": 0.32, "sx": 0.72, "sy": 0.08}, {"id": "bakery", "name": "bakery", "sign": "Bakery", "sub": "my hobbies", "verb": "Visit the bakery", "x": 0.73, "y": 0.76, "sx": 0.7, "sy": 0.555}, {"id": "post", "name": "post office", "sign": "Post office", "sub": "say hello", "verb": "Check the mailbox", "x": 0.25, "y": 0.73, "sx": 0.19, "sy": 0.6}];
+  var PLACES=[{"id": "cottage", "name": "cottage", "sign": "Cottage", "sub": "about me", "verb": "Step inside the cottage", "x": 0.27, "y": 0.34, "sx": 0.235, "sy": 0.13}, {"id": "workshop", "name": "workshop", "sign": "Workshop", "sub": "projects", "verb": "Open the workshop", "x": 0.72, "y": 0.32, "sx": 0.6, "sy": 0.445}, {"id": "bakery", "name": "bakery", "sign": "Bakery", "sub": "my hobbies", "verb": "Visit the bakery", "x": 0.73, "y": 0.76, "sx": 0.7, "sy": 0.555}, {"id": "post", "name": "post office", "sign": "Post office", "sub": "say hello", "verb": "Check the mailbox", "x": 0.25, "y": 0.73, "sx": 0.19, "sy": 0.6}];
   var CAT={"x": 0.746, "y": 0.856};
 
   var VW=0,VH=0,WW=0,WH=0,AR=16/9;
@@ -623,7 +623,7 @@ a{color:var(--link)}
   function edges(){
     var hb=document.querySelector('.hud .card').getBoundingClientRect().bottom, top=hb+34, pad=40;
     PLACES.forEach(function(pl){
-      var sx=pl.x*WW*Z-cam.x, sy=(pl.y-.05)*WH*Z-cam.y, off=sx<pad||sx>VW-pad||sy<top||sy>VH-70;
+      var sx=pl.sx*WW*Z-cam.x, sy=(pl.sy-.04)*WH*Z-cam.y, off=sx<pad||sx>VW-pad||sy<top||sy>VH-70;
       if(!off||!book.hidden||!title.hidden){pl.edge.hidden=true;return;}
       var cx=VW/2,cy=VH/2,dx=sx-cx,dy=sy-cy,k=Math.min(Math.abs((VW/2-74)/(dx||1)),Math.abs(((dy<0?cy-top:VH-110-cy))/(dy||1)));
       pl.edge.hidden=false;pl.edge.style.left=(cx+dx*k)+'px';pl.edge.style.top=(cy+dy*k)+'px';
