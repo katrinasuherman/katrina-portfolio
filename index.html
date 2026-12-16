@@ -1,49 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katrina Suherman Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katrina Suherman</title>
+<meta name="description" content="Katrina Suherman, Data Science student at UC San Diego. Projects, resume and contact.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: a sunlit glitter meadow fills the top with her name in a soft halo; below, airy cream sections with frosted arch cards. */
+:root{
+  --bg:#f7f5ec; --blush:#f8dfe6; --mint:#e3eedc; --ink:#3d4a3a; --soft:#68735f; --rose:#e6a1b4; --gold:#f5d98f;
+  --link:#9a4669; --glass:#ffffffa6; --glassline:#ffffffe6; --halo:#fffcf2e6; --veil:#0000; --shadow:#c99aa84d;
+  --toast:#3d4a3a; --toasttxt:#f7f5ec;
+  --display:"Cormorant Garamond","Cormorant",Garamond,Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1619; --blush:#2a1b27; --mint:#142420; --ink:#f4f0e3; --soft:#c3cab9; --rose:#f2b3c5; --gold:#ffe49b;
+  --link:#f6bfd0; --glass:#1a2629b3; --glassline:#ffffff2e; --halo:#0a122000; --veil:#0a1528bf; --shadow:#0008;
+  --toast:#f4f0e3; --toasttxt:#0e1619; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1619; --blush:#2a1b27; --mint:#142420; --ink:#f4f0e3; --soft:#c3cab9; --rose:#f2b3c5; --gold:#ffe49b;
+  --link:#f6bfd0; --glass:#1a2629b3; --glassline:#ffffff2e; --halo:#0a122000; --veil:#0a1528bf; --shadow:#0008;
+  --toast:#f4f0e3; --toasttxt:#0e1619; color-scheme:dark}
+/* rose quartz secret */
+:root.rose{--bg:#fcf0f3; --blush:#f9d3df; --mint:#fbe4ec; --ink:#4c2a42; --soft:#7d5470; --link:#a43169; --veil:#ff9cbc30; --halo:#fff3f7e6}
+@media (prefers-color-scheme:dark){:root.rose:not([data-theme="light"]){--bg:#1a1020; --blush:#3a1d36; --mint:#2a1730; --ink:#fbe9f1; --soft:#ddb9cc; --link:#ffc4dc; --veil:#3a1236c4; --halo:#0000}}
+:root.rose[data-theme="dark"]{--bg:#1a1020; --blush:#3a1d36; --mint:#2a1730; --ink:#fbe9f1; --soft:#ddb9cc; --link:#ffc4dc; --veil:#3a1236c4; --halo:#0000}
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="stylesheet" href="style.css" />
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{color:var(--ink);font:400 1.02rem/1.7 var(--body);transition:background .6s,color .6s;
+  background:radial-gradient(48rem 34rem at 8% 62%,var(--blush),transparent 70%),radial-gradient(44rem 34rem at 96% 88%,var(--mint),transparent 70%),var(--bg)}
+a{color:var(--link);font-weight:500;text-underline-offset:.25em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:.5rem}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 .74rem/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
 
-  <script>
-    // Redirect /index.html to the cleaner root url
-    if (window.location.pathname.endsWith('index.html')) {
-      const newPath = window.location.pathname.replace('index.html', '');
-      const newUrl = window.location.origin + newPath + window.location.search + window.location.hash;
-      window.location.replace(newUrl);
-    }
-  </script>
+/* stage */
+#stage{position:relative;overflow:hidden;height:clamp(34rem,86svh,50rem);background:var(--mint);touch-action:pan-y}
+#bg,#bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 70%;display:block;z-index:0}
+#stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:background .6s;
+  background:radial-gradient(ellipse 46rem 20rem at 50% 24%,var(--halo),transparent 72%),linear-gradient(transparent 72%,var(--bg)),var(--veil)}
+#glitter{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.hero-text{position:absolute;inset:5.2rem 0 auto;text-align:center;z-index:2;pointer-events:none;display:grid;gap:1rem;justify-items:center}
+h1{font:italic 300 clamp(3.2rem,12vw,7.4rem)/.95 var(--display);letter-spacing:-.01em;text-wrap:balance;
+  text-shadow:0 0 30px var(--halo),0 0 6px var(--halo)}
+.hero-text p{max-width:27rem;color:var(--soft);font-size:1rem;text-wrap:balance;text-shadow:0 0 14px var(--halo)}
+#moon{position:absolute;top:1rem;right:max(16px,env(safe-area-inset-right,0px));z-index:6;width:2.8rem;height:2.8rem;border-radius:50%;cursor:pointer;
+  background:var(--glass);border:1px solid var(--glassline);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;color:var(--ink);box-shadow:0 4px 18px var(--shadow)}
+#moon svg{width:1.15rem;height:1.15rem}
+#orb{position:absolute;left:max(7%,env(safe-area-inset-left,0px));bottom:14%;z-index:5;width:1.6rem;height:1.6rem;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:radial-gradient(circle at 40% 38%,#fff,#fff6d8 35%,#f7c9d6 70%,#f7c9d600);box-shadow:0 0 18px 8px #fff3c899,0 0 46px 18px #f6c6d455;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{scale:1.18;box-shadow:0 0 24px 12px #fff3c8bb,0 0 60px 26px #f6c6d466}}
+
+/* creatures */
+.cr{position:absolute;left:0;top:0;z-index:4;display:block;will-change:transform;pointer-events:none;width:var(--w)}
+.cr img{display:block;width:100%;height:auto;animation:flap var(--fl,.9s) ease-in-out infinite alternate;transform-origin:50% 55%}
+.cr.lab{z-index:5;pointer-events:auto;text-decoration:none}
+.cr.fairy img{animation:bob 2.8s ease-in-out infinite alternate}
+@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.6)}}
+@keyframes bob{from{transform:translateY(-4px) rotate(-2deg)}to{transform:translateY(5px) rotate(2deg)}}
+.tag{position:absolute;left:50%;top:100%;translate:-50% .15rem;white-space:nowrap;color:var(--ink);font:500 .76rem/1 var(--body);letter-spacing:.06em;
+  padding:.45rem .8rem;border-radius:2rem;background:var(--glass);border:1px solid var(--glassline);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px var(--shadow)}
+.lab:hover .tag,.lab:focus-visible .tag{background:var(--rose);color:#3a1730;border-color:var(--rose)}
+
+/* sections */
+section,footer{max-width:62rem;margin:0 auto}
+section{padding-block:4rem 0}
+.head{display:grid;gap:.5rem;margin-bottom:1.8rem}
+h2{font:italic 400 clamp(2.4rem,7vw,3.6rem)/1 var(--display);text-wrap:balance}
+.about-row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:2.5rem;align-items:center}
+.about-row>div{min-width:0}
+.me{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% 1.4rem 1.4rem/7rem 7rem 1.4rem 1.4rem;border:6px solid var(--glass);box-shadow:0 0 0 1px var(--glassline),0 18px 40px -18px var(--shadow),0 0 40px #fff3d466}
+@media (max-width:640px){.about-row{grid-template-columns:1fr;justify-items:center;text-align:center}.me{max-width:13rem}}
+.about p{max-width:38rem;margin-bottom:1rem;color:var(--soft)}
+.about p:first-of-type{font:400 clamp(1.35rem,3vw,1.6rem)/1.45 var(--display);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.4rem}
+.card{background:var(--glass);border:1px solid var(--glassline);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border-radius:50% 50% 1.4rem 1.4rem/5rem 5rem 1.4rem 1.4rem;padding:.7rem .7rem 1.7rem;display:flex;flex-direction:column;gap:.7rem;min-width:0;
+  box-shadow:0 14px 34px -16px var(--shadow);transition:translate .3s,box-shadow .3s}
+.card:hover{translate:0 -4px;box-shadow:0 20px 40px -16px var(--shadow)}
+.thumb{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:50% 50% .9rem .9rem/4.6rem 4.6rem .9rem .9rem;margin-bottom:.5rem;filter:saturate(.85) brightness(1.03)}
+.card>:not(.thumb){margin-inline:.9rem}
+.card .eyebrow{text-align:center;letter-spacing:.2em;font-size:.68rem}
+.card h3{font:500 1.6rem/1.15 var(--display);text-align:center;text-wrap:balance}
+.card p{color:var(--soft);text-align:center;flex:1;font-size:.96rem}
+.card a{align-self:center;font-size:.92rem}
+footer{padding-block:4.5rem 5.5rem;text-align:center}
+footer .head{justify-items:center}
+footer p{max-width:34rem;margin:0 auto 1.4rem;color:var(--soft)}
+.cat{width:min(14rem,60%);height:auto;margin:0 auto 1.2rem;display:block;filter:drop-shadow(0 10px 22px var(--shadow))}
+.contact{display:flex;gap:.8rem 1.6rem;justify-content:center;flex-wrap:wrap;align-items:center}
+.copy{font:500 .86rem var(--body);color:var(--ink);background:var(--glass);border:1px solid var(--glassline);border-radius:2rem;padding:.45rem 1rem;cursor:pointer;box-shadow:0 4px 14px var(--shadow)}
+#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));translate:-50% 0;background:var(--toast);color:var(--toasttxt);padding:.7rem 1.1rem;border-radius:2rem;font-size:.92rem;z-index:20;box-shadow:0 4px 16px #0004}
+@media (max-width:560px){.hero-text{inset:4.4rem 0 auto}.cr{scale:.82}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cr img,#orb{animation:none}.card{transition:none}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <a href="projects/" class="nav-pill">Projects</a>
-      <a href="Katrina_Suherman_Resume.pdf" target="_blank" class="nav-pill">Resume</a>
-    </nav>
-
-    <div class="hero">
-      <h1>Hello! My name is Katrina</h1>
-      <img src="img/headshot.jpg" alt="headshot" class="profile-img">
-    </div>
-
-    <section id="about">
-      <p>I am a Data Science student at UC San Diego who focuses on using data to make healthcare easier and more efficient. I am developing AI tools that reduce administrative work in clinical settings, such as drafting medical notes and organizing patient information. I also build tools that help claim adjusters review medical expenses more quickly.</p>
-      <p>My projects include wildfire damage prediction, recipe analytics, and electric vehicle trends. I enjoy turning results into clear dashboards so insights are easy to use. (See my <a href="projects/" class="bold-link">projects</a> for more.)</p>
-      <p>Outside of data, I used to live in rainy Seattle 🌧️ and now live in sunny San Diego 🌴. I like hiking, baking, and spending time with my cat!</p>
-      <img src="img/hojicha.png" alt="My cat" class="cat-img">
-    </section>
-
-    <section id="contact">
-      <div class="socials">
-        <p class="socials-label">Socials</p>
-        <a href="mailto:katyasuherman@gmail.com"><i class="fas fa-envelope"></i></a>
-        <a href="https://github.com/katrinasuherman"><i class="fab fa-github"></i></a>
-        <a href="https://linkedin.com/in/katrinasuherman"><i class="fab fa-linkedin"></i></a>
-      </div>
-    </section>
+<div id="stage" aria-label="Sunlit fairy meadow">
+  <img id="bg" src="img/meadow.webp" alt="" width="1600" height="895">
+  <canvas id="glitter" aria-hidden="true"></canvas>
+  <button id="moon" type="button" aria-label="Switch to night">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+  </button>
+  <div class="hero-text gut">
+    <span class="eyebrow">Data science · UC San Diego</span>
+    <h1>hi, i’m Katrina</h1>
+    <p>I use data to make healthcare easier and more efficient.</p>
   </div>
+  <button id="orb" type="button" aria-label="Glowing wish orb"></button>
+</div>
+
+<section class="about gut" id="about">
+  <div class="about-row">
+  <img class="me" src="img/me.webp" alt="Katrina smiling" width="560" height="560">
+  <div>
+  <div class="head"><span class="eyebrow">A little about me</span><h2>About me</h2></div>
+  <p>I’m developing AI tools that reduce administrative work in clinical settings, such as drafting medical notes and organizing patient information.</p>
+  <p>I also build tools that help claim adjusters review medical expenses more quickly, and I like turning results into clear dashboards so insights are easy to use.</p>
+  </div>
+  </div>
+</section>
+
+<section class="gut" id="projects">
+  <div class="head"><span class="eyebrow">Things I’ve made</span><h2>Projects</h2></div>
+  <div class="grid">
+    <article class="card"><img class="thumb" src="img/p-wildfire.webp" alt="" loading="lazy" width="640" height="427"><span class="eyebrow">Machine learning</span><h3>Wildfire damage prediction</h3><p>Can we predict wildfire damage before it happens? A model forecasts severity from property features with 85% accuracy.</p><a href="https://katrinasuherman.github.io/katrina-portfolio/projects/wildfire/" target="_blank" rel="noopener">Open the wildfire model</a></article>
+    <article class="card"><img class="thumb" src="img/p-healthy.webp" alt="" loading="lazy" width="640" height="427"><span class="eyebrow">Data analysis</span><h3>Healthy recipe analysis</h3><p>Are “healthy” recipes really healthy? A look at 80K+ recipes and their calories, fats and sugar.</p><a href="https://katrinasuherman.github.io/katrina-portfolio/projects/healthy/" target="_blank" rel="noopener">Open the recipe analysis</a></article>
+    <article class="card"><img class="thumb" src="img/p-ev.webp" alt="" loading="lazy" width="640" height="427"><span class="eyebrow">Data analysis</span><h3>EV trends in Washington</h3><p>How electric vehicles are spreading county by county, using registration and vehicle type data.</p><a href="https://katrinasuherman.github.io/katrina-portfolio/projects/ev/" target="_blank" rel="noopener">Open the EV trends</a></article>
+    <article class="card"><img class="thumb" src="img/p-bike.webp" alt="" loading="lazy" width="640" height="427"><span class="eyebrow">Mapbox · D3</span><h3>Bikewatching</h3><p>Interactive BlueBike traffic across Boston, with time-based filtering.</p><a href="https://katrinasuherman.github.io/bikewatching/" target="_blank" rel="noopener">Open Bikewatching</a></article>
+    <article class="card"><img class="thumb" src="img/p-or.webp" alt="" loading="lazy" width="640" height="427"><span class="eyebrow">D3 dashboard</span><h3>Inside the OR</h3><p>What affects surgery time and recovery? A dashboard of more than 6,000 operations.</p><a href="https://katrinasuherman.github.io/InsideOR/" target="_blank" rel="noopener">Open Inside the OR</a></article>
+  </div>
+</section>
+
+<footer class="gut" id="hello">
+  <div class="head"><span class="eyebrow">Get in touch</span><h2>Say hello</h2></div>
+  <img class="cat" src="img/cat.webp" alt="My cat" width="640" height="523" loading="lazy">
+  <p>I used to live in rainy Seattle and now live in sunny San Diego. I like hiking, baking and spending time with my cat.</p>
+  <div class="contact">
+    <span id="addr">katyasuherman@gmail.com</span>
+    <button class="copy" id="copy" type="button">Copy email</button>
+    <a href="https://github.com/katrinasuherman" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/katrinasuherman" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://katrinasuherman.github.io/katrina-portfolio/Katrina_Suherman_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement, stage = document.getElementById('stage');
+  var rnd = function(a,b){return a+Math.random()*(b-a)};
+  var W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1);
+  var cv=document.getElementById('glitter'), g=cv.getContext('2d');
+  function size(){W=stage.clientWidth;H=stage.clientHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0);}
+  size();
+
+  /* glitter: tiny twinkles, soft bokeh orbs, and cursor sparkles */
+  var COLS=['255,255,255','255,240,196','255,214,226','214,232,255'];
+  var dust=[],bokeh=[],sparks=[];
+  for(var i=0;i<150;i++)dust.push({x:Math.random(),y:Math.random(),r:rnd(.5,1.8),c:COLS[i%4],ph:rnd(0,6.28),sp:rnd(.6,1.6),vx:rnd(-.012,.02),vy:rnd(-.02,-.004)});
+  for(var j=0;j<16;j++)bokeh.push({x:Math.random(),y:rnd(.25,1),r:rnd(10,34),c:COLS[j%4],a:rnd(.08,.22),ph:rnd(0,6.28),vx:rnd(-.004,.006)});
+  function draw(t){
+    g.clearRect(0,0,W,H);
+    var night=isDark(), s=t*.001;
+    g.globalCompositeOperation='lighter';
+    bokeh.forEach(function(b){
+      var x=((b.x+b.vx*s)%1+1)%1*W, y=b.y*H+Math.sin(s*.4+b.ph)*12, a=b.a*(.7+.3*Math.sin(s*.7+b.ph));
+      var gr=g.createRadialGradient(x,y,0,x,y,b.r);gr.addColorStop(0,'rgba('+b.c+','+a+')');gr.addColorStop(.7,'rgba('+b.c+','+a*.5+')');gr.addColorStop(1,'rgba('+b.c+',0)');
+      g.fillStyle=gr;g.beginPath();g.arc(x,y,b.r,0,7);g.fill();
+    });
+    dust.forEach(function(d){
+      var x=((d.x+d.vx*s)%1+1)%1*W, y=((d.y+d.vy*s)%1+1)%1*H, tw=Math.max(0,Math.sin(s*d.sp*2+d.ph));
+      var a=.15+.85*tw*tw, c=night?'255,232,160':d.c, r=d.r*(night?1.2:1);
+      g.fillStyle='rgba('+c+','+a*.35+')';g.beginPath();g.arc(x,y,r*3.2,0,7);g.fill();
+      g.fillStyle='rgba('+c+','+a+')';g.beginPath();g.arc(x,y,r,0,7);g.fill();
+      if(tw>.93&&d.r>1.3){g.strokeStyle='rgba('+c+','+(tw-.9)*7+')';g.lineWidth=.8;g.beginPath();g.moveTo(x-r*5,y);g.lineTo(x+r*5,y);g.moveTo(x,y-r*5);g.lineTo(x,y+r*5);g.stroke();}
+    });
+    for(var k=sparks.length-1;k>=0;k--){var p=sparks[k];p.life-=.022;if(p.life<=0){sparks.splice(k,1);continue;}
+      p.x+=p.vx;p.y+=p.vy;p.vx*=.95;p.vy=p.vy*.95+.02;
+      g.fillStyle='rgba('+p.c+','+p.life+')';g.beginPath();g.arc(p.x,p.y,p.r*p.life+.4,0,7);g.fill();
+      g.fillStyle='rgba('+p.c+','+p.life*.3+')';g.beginPath();g.arc(p.x,p.y,p.r*3,0,7);g.fill();}
+    g.globalCompositeOperation='source-over';
+  }
+  function spark(x,y,n,spread){
+    if(RM)return;
+    for(var i=0;i<n;i++){var a=rnd(0,6.28),v=rnd(.2,1)*spread/18;sparks.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:rnd(1,2.4),c:COLS[i%4],life:1});}
+  }
+
+  /* creatures: [img, width(rem), homeX, homeY, label, href, hue, flip, kind] */
+  var defs=[
+   ['fairy-twirl',6.2,.2,.6,'Projects','#projects',0,0,'fairy'],
+   ['butterfly',3.8,.82,.36,'Resume','https://katrinasuherman.github.io/katrina-portfolio/Katrina_Suherman_Resume.pdf',0,0],
+   ['butterfly',3.4,.12,.3,'GitHub','https://github.com/katrinasuherman',35,0],
+   ['butterfly',3.6,.68,.72,'LinkedIn','https://linkedin.com/in/katrinasuherman',-25,0],
+   ['butterfly',3.2,.44,.8,'Email','#hello',60,0],
+   ['fairy-twirl',2.8,.9,.64,'','',45,1,'fairy'],
+   ['fairy-twirl',2.2,.32,.2,'','',-40,0,'fairy'],
+   ['butterfly',1.9,.58,.22,'','',10,0],['butterfly',1.6,.3,.46,'','',-60,0],['butterfly',1.7,.94,.2,'','',20,0]
+  ];
+  var cr=[], pointer=null;
+  defs.forEach(function(d){
+    var lab=!!d[4], el=document.createElement(lab?'a':'div'), img=document.createElement('img');
+    el.className='cr'+(lab?' lab':'')+(d[8]==='fairy'?' fairy':'');
+    el.style.setProperty('--w',d[1]+'rem');
+    if(lab){el.href=d[5]; if(d[5].charAt(0)!=='#'){el.target='_blank';el.rel='noopener';}}
+    else el.setAttribute('aria-hidden','true');
+    img.src='img/'+d[0]+'.webp'; img.alt='';
+    img.style.filter='hue-rotate('+d[6]+'deg) saturate(.82) brightness(1.06) drop-shadow(0 0 6px #fffbe9) drop-shadow(0 0 16px #ffe7b099)';
+    if(d[7])img.style.scale='-1 1';
+    img.style.setProperty('--fl',rnd(.55,1.1).toFixed(2)+'s'); img.style.animationDelay='-'+rnd(0,1)+'s';
+    el.appendChild(img);
+    var c={el:el,hx:d[2],hy:d[3],x:0,y:0,vx:0,vy:0,ph:rnd(0,6.28),sp:rnd(.6,1.3),ax:rnd(30,80),ay:rnd(18,45),hold:false,lab:lab,w:d[1]*16,last:0};
+    if(lab){var tg=document.createElement('span');tg.className='tag';tg.textContent=d[4];el.appendChild(tg);
+      el.addEventListener('pointerenter',function(){c.hold=true});el.addEventListener('pointerleave',function(){c.hold=false});
+      el.addEventListener('focus',function(){c.hold=true});el.addEventListener('blur',function(){c.hold=false});}
+    stage.appendChild(el); cr.push(c);
+  });
+  cr.forEach(function(c){c.x=c.hx*W;c.y=c.hy*H;});
+  function place(c){c.el.style.transform='translate3d('+(c.x-c.w/2).toFixed(1)+'px,'+(c.y-c.w/3).toFixed(1)+'px,0) rotate('+Math.max(-14,Math.min(14,c.vx*2.2)).toFixed(1)+'deg)';}
+  cr.forEach(place);
+  addEventListener('resize',function(){size();if(RM){cr.forEach(function(c){c.x=c.hx*W;c.y=c.hy*H;place(c)});draw(0);}});
+
+  function rel(ev){var b=stage.getBoundingClientRect();return {x:ev.clientX-b.left,y:ev.clientY-b.top};}
+  var lastTrail=0;
+  stage.addEventListener('pointermove',function(ev){
+    if(ev.target.closest&&ev.target.closest('#moon,#orb'))return;
+    pointer=rel(ev);
+    var n=performance.now(); if(n-lastTrail>40){lastTrail=n;spark(pointer.x,pointer.y,2,14);}
+  });
+  stage.addEventListener('pointerleave',function(){pointer=null});
+  stage.addEventListener('pointerdown',function(ev){
+    if(ev.target.closest&&ev.target.closest('a,button'))return;
+    var p=rel(ev); pointer=p; spark(p.x,p.y,26,60);
+    cr.forEach(function(c){var dx=c.x-p.x,dy=c.y-p.y,d=Math.hypot(dx,dy)||1,f=Math.max(0,1-d/380)*26;c.vx+=dx/d*f;c.vy+=dy/d*f;});
+    if(ev.pointerType==='touch')setTimeout(function(){pointer=null},900);
+  });
+
+  /* moon: day and night */
+  var moon=document.getElementById('moon');
+  function isDark(){var a=root.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+  function syncMoon(){moon.setAttribute('aria-label',isDark()?'Switch to day':'Switch to night');}
+  syncMoon();
+  moon.addEventListener('click',function(){root.setAttribute('data-theme',isDark()?'light':'dark');syncMoon();if(RM)draw(0);});
+
+  if(RM){draw(0);}
+  else{
+    (function loop(t){
+      cr.forEach(function(c){
+        var tx=c.hx*W+Math.sin(t*.0004*c.sp+c.ph)*c.ax, ty=c.hy*H+Math.cos(t*.0005*c.sp+c.ph*1.3)*c.ay, k=.0022;
+        if(pointer&&!c.hold&&!c.lab){var d=Math.hypot(pointer.x-c.x,pointer.y-c.y);
+          if(d<420){tx=pointer.x+Math.cos(c.ph+t*.0012)*(40+c.ax*.5);ty=pointer.y+Math.sin(c.ph+t*.0012)*(30+c.ay*.5);k=.0036;}}
+        if(c.hold){c.vx*=.7;c.vy*=.7;}
+        else{c.vx+=(tx-c.x)*k;c.vy+=(ty-c.y)*k;}
+        c.vx*=.93;c.vy*=.93; c.x+=c.vx*.6; c.y+=c.vy*.6;
+        c.x=Math.max(-20,Math.min(W+20,c.x)); c.y=Math.max(40,Math.min(H-40,c.y));
+        if(Math.abs(c.vx)+Math.abs(c.vy)>1.2&&t-c.last>90){c.last=t;spark(c.x,c.y+c.w*.2,1,6);}
+        place(c);
+      });
+      draw(t);
+      requestAnimationFrame(loop);
+    })(0);
+  }
+
+  /* toast + wish orb secret */
+  var toast=document.getElementById('toast'),tt;
+  function say(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(function(){toast.hidden=true},2600);}
+  var taps=0,tapT;
+  document.getElementById('orb').addEventListener('click',function(ev){
+    var b=stage.getBoundingClientRect(),r=ev.currentTarget.getBoundingClientRect();
+    spark(r.left-b.left+r.width/2,r.top-b.top+r.height/2,18,40);
+    taps++;clearTimeout(tapT);tapT=setTimeout(function(){taps=0},2000);
+    if(taps===3)say('Keep going…');
+    if(taps>=5){taps=0;var on=root.classList.toggle('rose');say(on?'Wish granted: the glade turned rose quartz.':'The glade is back to sunlight.');}
+  });
+
+  /* copy email */
+  document.getElementById('copy').addEventListener('click',function(){
+    var a=document.getElementById('addr').textContent;
+    var done=function(){say('Email copied.')}, fail=function(){var r=document.createRange();r.selectNodeContents(document.getElementById('addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);say('Address selected. Copy it with your keyboard.')};
+    try{navigator.clipboard.writeText(a).then(done,fail)}catch(e){fail()}
+  });
+})();
+</script>
 </body>
 </html>
