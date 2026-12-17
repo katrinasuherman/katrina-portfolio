@@ -273,8 +273,8 @@ a{color:var(--link)}
     <p class="pre">Data Science &amp; AI/ML · Eluve</p>
     <h2>Katrina Suherman</h2>
     <p>I build AI and analytics tools that make healthcare easier and more efficient. Explore the village to see my projects, background and contact details.</p>
-    <button class="start" id="startbtn" type="button">Explore the portfolio ✿</button>
-    <div class="keys" id="keys"><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> to fly</span><span><kbd>E</kbd> to enter a house</span><span>or just click where to go</span><span>drag to look around</span><span>scroll or <kbd>+</kbd><kbd>−</kbd> to zoom</span></div>
+    <button class="start" id="startbtn" type="button">Start exploring ✿</button>
+    <div class="keys" id="keys"><span>Click anywhere to fly there, or use the arrow keys</span></div>
     <p class="alt"><a class="skip" href="https://katrinasuherman.github.io/katrina-portfolio/Katrina_Suherman_Resume.pdf" target="_blank" rel="noopener">View résumé</a><span aria-hidden="true">·</span><button class="skip" id="skipbtn" type="button">See everything on one page</button></p>
   </div>
 </div>
@@ -675,8 +675,8 @@ a{color:var(--link)}
 
   /* title screen */
   var startBtn=document.getElementById('startbtn');
-  if(st.v.length||st.s.length)startBtn.textContent='Continue exploring ✿';
-  if(COARSE)document.getElementById('keys').innerHTML='<span>Tap anywhere to fly there</span><span>Tap a house or sign to go inside</span><span>Drag to look around, pinch to zoom</span>';
+  
+  if(COARSE)document.getElementById('keys').innerHTML='<span>Tap anywhere to fly there</span>';
   function startGame(){
     title.hidden=true;ensureAudio();chime([523,784]);
     if(st.v.length||st.s.length){say('Welcome back! '+st.v.length+' of 4 houses visited.');return;}
