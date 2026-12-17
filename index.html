@@ -64,9 +64,8 @@ a{color:var(--link)}
 #player i{position:absolute;left:50%;bottom:-.9rem;width:4.4rem;height:1.45rem;translate:-50% 0;border-radius:50%;
   background:radial-gradient(closest-side,#fff6dccc,#ffc9dc88 55%,#ffc9dc00);box-shadow:0 0 0 2px #ffffffb0,0 0 14px 4px #ffd1e099;animation:halo 1.6s ease-in-out infinite alternate}
 @keyframes halo{from{scale:.88;opacity:.75}to{scale:1.05;opacity:1}}
-.you{position:absolute;left:50%;top:-2.3rem;translate:-50% 0;white-space:nowrap;font:400 1.15rem/1 var(--hand);color:#b3426f;background:#fffaf2;border-radius:1rem;padding:.3rem .65rem .25rem;
-  box-shadow:0 0 0 1.5px #f3b6cb,0 6px 12px -6px #3a2a2088;opacity:0;transition:opacity .4s;animation:hop 1.2s ease-in-out infinite}
-.you::after{content:"";position:absolute;left:50%;bottom:-.45rem;translate:-50% 0;border:.3rem solid transparent;border-top:.32rem solid #fffaf2}
+.you{position:absolute;left:50%;top:-1.7rem;width:1.3rem;height:1.1rem;translate:-50% 0;opacity:0;transition:opacity .4s;animation:hop 1.2s ease-in-out infinite;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 2px 3px #3a2a2066)}
+.you::after{content:"";position:absolute;inset:0;background:#e0578f;clip-path:polygon(0 0,100% 0,50% 100%)}
 #player.idle .you{opacity:1}
 #game,#game .house,#game .sign,#game .pond,#game #cat,#game.panning{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M13 13 32 32' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M13 13 32 32' stroke='%235a1f4a' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M9.5 1.5l2.3 5.1 5.6.6-4.2 3.8 1.2 5.5-4.9-2.9-4.9 2.9 1.2-5.5L1.6 7.2l5.6-.6z' fill='%23ff4f93' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round' paint-order='stroke'/%3E%3Cpath d='M9.5 1.5l2.3 5.1 5.6.6-4.2 3.8 1.2 5.5-4.9-2.9-4.9 2.9 1.2-5.5L1.6 7.2l5.6-.6z' fill='none' stroke='%235a1f4a' stroke-width='.9' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='4' r='1.8' fill='%23ffd34d' stroke='%235a1f4a' stroke-width='.7'/%3E%3Ccircle cx='3.5' cy='21' r='1.5' fill='%23ffd34d' stroke='%235a1f4a' stroke-width='.7'/%3E%3C/svg%3E") 10 8,pointer}
 .fly{position:absolute;z-index:3;width:2rem;pointer-events:none}
@@ -363,7 +362,7 @@ a{color:var(--link)}
   var cam={x:0,y:0}, keys={};
 
   /* build markers */
-  var player=document.createElement('div');player.id='player';player.innerHTML='<i></i><span class="you" aria-hidden="true">you ♡</span><img src="img/fairy-twirl.webp" alt="">';player.classList.add('idle');var lastMove=-1e9;world.appendChild(player);
+  var player=document.createElement('div');player.id='player';player.innerHTML='<i></i><span class="you" aria-hidden="true"></span><img src="img/fairy-twirl.webp" alt="">';player.classList.add('idle');var lastMove=-1e9;world.appendChild(player);
   PLACES.forEach(function(pl){
     var b=document.createElement('button');b.className='sign';b.type='button';
     b.innerHTML='<em class="bang" aria-hidden="true">!</em><span><b class="ttl"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[pl.id]+'</svg>'+pl.sign+'</b><small>'+pl.place+'</small><i class="cta">'+(COARSE?'tap to visit':'click to visit')+' ›</i></span>';b.setAttribute('aria-label','Go to the '+pl.name+': '+pl.sub);
