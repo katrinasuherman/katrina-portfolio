@@ -698,7 +698,7 @@ a{color:var(--link)}
   var last=0,trail=0;
   function frame(t){
     var dt=Math.min(.05,(t-last)/1000||0);last=t;
-    var speed=Math.max(240,WW*.14),vx=0,vy=0;
+    var speed=Math.max(420,WW*.25),vx=0,vy=0;
     var L=keys.arrowleft||keys.a,R=keys.arrowright||keys.d,U=keys.arrowup||keys.w,D=keys.arrowdown||keys.s;
     if(L||R||U||D){vx=(R?1:0)-(L?1:0);vy=(D?1:0)-(U?1:0);var m=Math.hypot(vx,vy)||1;vx/=m;vy/=m;}
     else if(P.tx!==null){var dx=P.tx-P.x,dy=P.ty-P.y,dd=Math.hypot(dx,dy);
